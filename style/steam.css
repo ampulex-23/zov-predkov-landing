@@ -1,0 +1,28 @@
+/* Steam overlay styles for hero section */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Existing overlay can remain, we add our own steam layer above it */
+.steam-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2; /* above hero-overlay, below content */
+  opacity: 0.25; /* overall intensity of steam */
+  pointer-events: none;
+  mix-blend-mode: screen; /* gentle brightening */
+}
+
+/* Ensure text/content stays above steam */
+.hero .container,
+.hero .hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam-layer { display: none; }
+}

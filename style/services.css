@@ -1,0 +1,88 @@
+/* Service Filters */
+.service-filters {
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  background: var(--color-light);
+  border: 2px solid #8B4513;
+  color: var(--color-dark);
+  padding: 0.75rem 1.5rem;
+  margin: 0 0.5rem 0.5rem 0;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-family: 'Rubik', sans-serif;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #8B4513;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(139, 69, 19, 0.3);
+}
+
+/* Service Cards */
+.service-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.service-image img {
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-image img {
+  transform: scale(1.05);
+}
+
+.service-content {
+  padding: 1.5rem;
+}
+
+.service-category {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #8B4513;
+  font-weight: 600;
+}
+
+.service-price {
+  color: #8B4513;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Filter Animation */
+.service-card {
+  opacity: 1;
+  transform: scale(1);
+  transition: all 0.3s ease;
+}
+
+.service-card.hidden {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .filter-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    margin: 0 0.25rem 0.5rem 0;
+  }
+  
+  .service-content {
+    padding: 1rem;
+  }
+}
