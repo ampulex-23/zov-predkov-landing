@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="/style/carousel.css">
   <link rel="stylesheet" href="/style/services.css">
   <link rel="stylesheet" href="/style/steam.css">
-  <script src="/script/carousel.js"></script>
+  <link rel="stylesheet" href="/style/loader.css">
 </head>
 
 <body>
+  <!-- Main Content Wrapper -->
+  <div class="main-content">
   <!-- Header and Navigation -->
   <header class="bg-wood">
     <div class="container">
@@ -436,35 +438,6 @@
     </div>
   </section>
 
-  <!-- Testimonials Section -->
-  <section class="section bg-wood text-light">
-    <div class="container">
-      <div class="section-header text-center mb-lg">
-        <h2 class="text-2xl font-accent">Отзывы клиентов</h2>
-        <div class="section-divider"></div>
-      </div>
-      <div class="testimonials-slider">
-        <div class="testimonial-item text-center">
-          <div class="testimonial-avatar">
-            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Александр" class="rounded-full">
-          </div>
-          <div class="testimonial-content">
-            <p class="mb-md">"Лучшая баня, в которой я когда-либо был! Атмосфера, традиции, внимание к деталям - всё на
-              высшем уровне. После парения с профессиональным банщиком чувствуешь себя заново рожденным."</p>
-            <h4 class="font-accent">Александр</h4>
-            <div class="rating">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
 
   <!-- Map Section -->
   <section id="contact" class="section p-0">
@@ -732,7 +705,12 @@
     </div>
   </div>
 
+  </div>
+  <!-- End Main Content Wrapper -->
+
   <!-- Scripts -->
+  <script src="/script/carousel.js"></script>
+  <script src="/script/content-loader.js"></script>
   <script src="/script/index.js"></script>
   <script src="/script/services.js"></script>
   <script src="/script/steam.js"></script>

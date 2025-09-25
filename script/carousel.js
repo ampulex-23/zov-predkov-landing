@@ -21,12 +21,21 @@ function initCarousel() {
     const slidesWrapper = document.createElement('div');
     slidesWrapper.className = 'carousel-slides';
 
-    // Move images to slides wrapper
+    // Move images to slides wrapper and set dynamic width
     images.forEach((img, index) => {
         const slide = document.createElement('div');
         slide.className = 'carousel-slide';
         slide.appendChild(img.cloneNode(true));
         slidesWrapper.appendChild(slide);
+    });
+
+    // Set dynamic width based on number of images
+    slidesWrapper.style.width = `${images.length * 100}%`;
+    
+    // Set width for each slide
+    const slides = slidesWrapper.querySelectorAll('.carousel-slide');
+    slides.forEach(slide => {
+        slide.style.width = `${100 / images.length}%`;
     });
 
     container.appendChild(slidesWrapper);
@@ -69,7 +78,7 @@ function initCarousel() {
 
     // Update carousel position
     function updateCarousel() {
-        const translateX = -currentSlide * (100 / totalSlides);
+        const translateX = -currentSlide * 100;
         slidesWrapper.style.transform = `translateX(${translateX}%)`;
 
         // Update dots
@@ -177,9 +186,8 @@ function initCarousel() {
     console.log('Carousel initialized successfully');
 }
 
-// Initialize when DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCarousel);
-} else {
-    initCarousel();
-}
+// Функция будет вызвана из content-loader.js после загрузки контента
+// Не инициализируем автоматически, чтобы избежать конфликтов с динамической загрузкой
+
+// Экспортируем функцию для глобального использования
+window.initCarousel = initCarousel;
