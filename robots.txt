@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# Основные страницы
+Allow: /index.html
+Allow: /style/
+Allow: /script/
+Allow: /img/
+Allow: /fonts/
+
+# Запрещаем индексацию служебных файлов
+Disallow: /content/
+Disallow: /.git/
+Disallow: /promts/
+Disallow: /*.json$
+
+# Указываем местоположение карты сайта
+Sitemap: https://zov-predkov.ru/sitemap.xml
+
+# Время задержки для поисковых роботов (в секундах)
+Crawl-delay: 1

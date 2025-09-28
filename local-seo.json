@@ -1,0 +1,125 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Зов Предков - Банный комплекс",
+  "description": "Пространство, где атмосфера старинных легенд встречается с безупречным современным комфортом. Русская баня премиум-класса с авторскими парениями, SPA-процедурами и массажем на территории Сочи Парк Отеля.",
+  "url": "https://zov-predkov.ru",
+  "telephone": "+79181401005",
+  "priceRange": "$$$",
+  "image": [
+    "https://zov-predkov.ru/img/logo2.svg",
+    "https://zov-predkov.ru/img/services/pareniya/01.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Сочи Парк Отель, Олимпийский пр., 21",
+    "addressLocality": "Сочи",
+    "addressRegion": "Краснодарский край",
+    "postalCode": "354340",
+    "addressCountry": "RU"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 43.4057,
+    "longitude": 39.9564
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday", 
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "10:00",
+      "closes": "23:00"
+    }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Услуги банного комплекса",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Единое Счастье",
+          "description": "Коллективное парение, объединяющее всех гостей в банном пространстве"
+        },
+        "price": "1500",
+        "priceCurrency": "RUB"
+      },
+      {
+        "@type": "Offer", 
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Пуховое Облако",
+          "description": "Нежное парение с мягким паром и ароматными травами"
+        },
+        "price": "2500",
+        "priceCurrency": "RUB"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service", 
+          "name": "Огненный Вихрь",
+          "description": "Интенсивное парение для опытных любителей бани"
+        },
+        "price": "3000",
+        "priceCurrency": "RUB"
+      }
+    ]
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "127",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Александр М."
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5",
+        "bestRating": "5"
+      },
+      "reviewBody": "Потрясающая атмосфера! Настоящая русская баня с современным комфортом. Парения просто волшебные!"
+    }
+  ],
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Парковка",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification", 
+      "name": "Wi-Fi",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Бассейн",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Массаж",
+      "value": true
+    }
+  ],
+  "paymentAccepted": "Cash, Credit Card",
+  "currenciesAccepted": "RUB",
+  "keywords": "баня Сочи, русская баня Сочи, парение, массаж, SPA, банный комплекс, курорт, отдых у моря, Сочи Парк Отель, релакс, оздоровление"
+}
