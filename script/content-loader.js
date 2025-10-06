@@ -14,10 +14,19 @@ class ContentLoader {
    * Инициализация загрузчика
    */
   async init() {
-    if (this.isLoading) return;
+    if (this.isLoading) {
+      console.log('Content loader already loading, skipping init');
+      return;
+    }
     
-    this.isLoading = true;
-    this.showLoader();
+    // Проверяем, не показан ли уже лоадер
+    if (document.getElementById('pageLoader')) {
+      console.log('Page loader already exists, skipping showLoader');
+      this.isLoading = true;
+    } else {
+      this.isLoading = true;
+      this.showLoader();
+    }
     
     try {
       await this.loadContent();
@@ -71,12 +80,18 @@ class ContentLoader {
    */
   hideLoader() {
     const loader = document.getElementById('pageLoader');
-    if (loader) {
+    if (loader && !loader.classList.contains('fade-out')) {
+      console.log('Hiding page loader');
       loader.classList.add('fade-out');
       setTimeout(() => {
-        loader.remove();
+        if (loader.parentNode) {
+          loader.remove();
+        }
         document.body.classList.remove('loading');
       }, 500);
+    } else if (!loader) {
+      console.log('Page loader not found, removing loading class from body');
+      document.body.classList.remove('loading');
     }
   }
 
@@ -113,7 +128,8 @@ class ContentLoader {
   renderContent() {
     if (!this.content) return;
 
-    this.renderMeta();
+    // Мета-теги теперь обрабатываются только в SEO загрузчике
+    // this.renderMeta(); // УДАЛЕНО: избегаем конфликтов с seo-loader
     this.renderNavigation();
     this.renderHero();
     this.renderServices();
@@ -128,19 +144,32 @@ class ContentLoader {
 
   /**
    * Обновление мета-информации
+   * ВАЖНО: Пропускаем если SEO контент уже загружен, чтобы избежать конфликтов
    */
   renderMeta() {
-    const { meta } = this.content;
-    document.title = meta.title;
-    
-    // Обновляем или создаем meta description
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = 'description';
-      document.head.appendChild(metaDesc);
+    // Проверяем, загружен ли уже SEO контент
+    if (window.seoLoader && window.seoLoader.isLoaded) {
+      console.log('SEO content already loaded, skipping meta rendering from site-content');
+      return;
     }
-    metaDesc.content = meta.description;
+
+    const { meta } = this.content;
+    
+    // Устанавливаем title только если SEO не загружен
+    if (meta.title) {
+      document.title = meta.title;
+    }
+    
+    // Обновляем или создаем meta description только если SEO не загружен
+    if (meta.description) {
+      let metaDesc = document.querySelector('meta[name="description"]');
+      if (!metaDesc) {
+        metaDesc = document.createElement('meta');
+        metaDesc.name = 'description';
+        document.head.appendChild(metaDesc);
+      }
+      metaDesc.content = meta.description;
+    }
   }
 
   /**
@@ -721,10 +750,43 @@ class ContentLoader {
   }
 }
 
+// Глобальная переменная для предотвращения двойной инициализации
+let contentLoaderInitialized = false;
+
 // Инициализация при загрузке страницы
 document.addEventListener('DOMContentLoaded', () => {
+  if (contentLoaderInitialized) {
+    console.log('Content loader already initialized, skipping');
+    return;
+  }
+
   const contentLoader = new ContentLoader();
-  contentLoader.init();
+  
+  // Функция безопасной инициализации
+  const safeInit = () => {
+    if (contentLoaderInitialized) {
+      console.log('Content loader already initialized, skipping duplicate init');
+      return;
+    }
+    contentLoaderInitialized = true;
+    contentLoader.init();
+  };
+  
+  // Ждем загрузки SEO контента перед загрузкой основного контента
+  if (window.seoLoader && window.seoLoader.isLoaded === true) {
+    safeInit();
+  } else {
+    // Слушаем событие готовности SEO
+    document.addEventListener('seoContentReady', safeInit);
+    
+    // Fallback: если SEO не загрузился в течение 3 секунд, загружаем контент
+    setTimeout(() => {
+      if (!contentLoaderInitialized && !contentLoader.isLoading) {
+        console.log('SEO timeout reached, initializing content loader');
+        safeInit();
+      }
+    }, 3000);
+  }
 });
 
 // Экспорт для использования в других скриптах
