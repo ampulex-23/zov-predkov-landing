@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест модальных окон</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-button { 
+            display: inline-block; 
+            margin: 10px; 
+            padding: 10px 20px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            border: none;
+            cursor: pointer;
+        }
+        .test-button:hover { background: #0056b3; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Тест модальных окон для zov-predkov.com</h1>
+    
+    <div class="test-section">
+        <h2>Тестирование модальных окон</h2>
+        <p>Откройте консоль разработчика (F12) для просмотра логов.</p>
+        
+        <button class="test-button" onclick="testBookingModal()">Тест модального окна бронирования</button>
+        <button class="test-button" onclick="testRentalModals()">Тест модальных окон аренды</button>
+        <button class="test-button" onclick="testResponseModals()">Тест модальных окон ответа</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Инструкции для тестирования на сайте</h2>
+        <ol>
+            <li>Откройте <a href="https://zov-predkov.com" target="_blank">zov-predkov.com</a></li>
+            <li>Откройте консоль разработчика (F12)</li>
+            <li>Выполните следующие команды:</li>
+        </ol>
+        
+        <h3>Команды для консоли:</h3>
+        <pre style="background: #f5f5f5; padding: 10px; border-radius: 5px;">
+// Проверить, загружены ли модальные окна
+console.log('Booking modal:', document.getElementById('callbackModal'));
+console.log('Success modal:', document.getElementById('successModal'));
+console.log('Error modal:', document.getElementById('errorModal'));
+console.log('Individual rental modal:', document.getElementById('individualRentalModal'));
+console.log('Public rental modal:', document.getElementById('publicRentalModal'));
+
+// Тест открытия модального окна бронирования
+document.querySelector('[data-modal-open="callbackModal"]')?.click();
+
+// Тест открытия модального окна аренды
+document.querySelector('[data-rental="individual"]')?.click();
+
+// Принудительное открытие модального окна успеха
+const successModal = document.getElementById('successModal');
+if (successModal) {
+    successModal.classList.add('active');
+    successModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+// Закрытие всех модальных окон
+document.querySelectorAll('.modal.active').forEach(modal => {
+    modal.classList.remove('active');
+    modal.style.display = '';
+});
+document.body.style.overflow = '';
+        </pre>
+    </div>
+
+    <div class="test-section">
+        <h2>Ожидаемое поведение</h2>
+        <ul>
+            <li><strong>Модальное окно бронирования:</strong> Должно открываться при клике на кнопки "Забронировать"</li>
+            <li><strong>Модальные окна аренды:</strong> Должны открываться при клике на "Подробности" в карточках аренды</li>
+            <li><strong>Закрытие модальных окон:</strong> Должно происходить при клике на крестик, overlay или нажатии Escape</li>
+            <li><strong>Модальные окна ответа:</strong> Должны показываться после отправки формы</li>
+        </ul>
+    </div>
+
+    <script>
+        function testBookingModal() {
+            console.log('=== Тест модального окна бронирования ===');
+            const modal = document.getElementById('callbackModal');
+            console.log('Модальное окно найдено:', !!modal);
+            
+            if (modal) {
+                modal.classList.add('active');
+                console.log('Модальное окно активировано');
+                
+                setTimeout(() => {
+                    modal.classList.remove('active');
+                    console.log('Модальное окно закрыто');
+                }, 2000);
+            }
+        }
+
+        function testRentalModals() {
+            console.log('=== Тест модальных окон аренды ===');
+            const individualModal = document.getElementById('individualRentalModal');
+            const publicModal = document.getElementById('publicRentalModal');
+            
+            console.log('Individual modal найдено:', !!individualModal);
+            console.log('Public modal найдено:', !!publicModal);
+            
+            if (individualModal) {
+                individualModal.classList.add('active');
+                console.log('Individual modal активировано');
+                
+                setTimeout(() => {
+                    individualModal.classList.remove('active');
+                    console.log('Individual modal закрыто');
+                }, 2000);
+            }
+        }
+
+        function testResponseModals() {
+            console.log('=== Тест модальных окон ответа ===');
+            const successModal = document.getElementById('successModal');
+            const errorModal = document.getElementById('errorModal');
+            
+            console.log('Success modal найдено:', !!successModal);
+            console.log('Error modal найдено:', !!errorModal);
+            
+            if (successModal) {
+                successModal.classList.add('active');
+                successModal.style.display = 'flex';
+                console.log('Success modal активировано');
+                
+                setTimeout(() => {
+                    successModal.classList.remove('active');
+                    successModal.style.display = '';
+                    console.log('Success modal закрыто');
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>

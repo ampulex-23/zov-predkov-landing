@@ -10,8 +10,11 @@ document.addEventListener('scroll', e => {
 });
 
 
-// Burger Menu Toggle Functionality
+// Burger Menu Toggle Functionality - ОТКЛЮЧЕНО (заменено на динамическую инициализацию в content-loader.js)
 document.addEventListener('DOMContentLoaded', function() {
+  console.log('Old burger menu functionality disabled - using dynamic initialization instead');
+  return; // Выходим из функции, чтобы не конфликтовать с новой системой
+  
   const menuToggle = document.getElementById('menuToggle');
   const navbarNav = document.getElementById('navbarNav');
   
@@ -46,13 +49,15 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
-// Modal Dialog Functionality
+// Modal Dialog Functionality - ОТКЛЮЧЕНО (заменено на динамическую инициализацию в content-loader.js)
 document.addEventListener('DOMContentLoaded', function() {
+  console.log('Old modal functionality disabled - using dynamic initialization instead');
+  return; // Выходим из функции, чтобы не конфликтовать с новой системой
 
   // Modal functionality
   const modal = document.getElementById('callbackModal');
-  const modalOverlay = modal.querySelector('.modal-overlay');
-  const modalClose = modal.querySelector('.modal-close');
+  const modalOverlay = modal?.querySelector('.modal-overlay');
+  const modalClose = modal?.querySelector('.modal-close');
   const bookingForm = document.getElementById('bookingForm');
   
   // Success and Error modals
@@ -361,8 +366,11 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
-// Rental Details Modal Functionality
+// Rental Details Modal Functionality - ОТКЛЮЧЕНО (заменено на динамическую инициализацию в content-loader.js)
 document.addEventListener('DOMContentLoaded', function() {
+  console.log('Old rental modal functionality disabled - using dynamic initialization instead');
+  return; // Выходим из функции, чтобы не конфликтовать с новой системой
+  
   const rentalDetailsButtons = document.querySelectorAll('.rental-details-btn');
   
   // Function to open rental modal

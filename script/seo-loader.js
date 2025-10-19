@@ -52,6 +52,16 @@ class SEOLoader {
     this.applyTwitterCards();
     this.applyFavicon();
     this.applyStructuredData();
+    // Изображения и заголовки применяем после загрузки динамического контента
+  }
+
+  /**
+   * Применение SEO к динамическому контенту (после загрузки content-loader)
+   */
+  applyDynamicSEO() {
+    if (!this.seoContent) return;
+    
+    console.log('Applying SEO to dynamic content');
     this.applyImageAltTags();
     this.applyHeadingTags();
   }
@@ -338,6 +348,12 @@ window.seoLoader = new SEOLoader();
     // Для обычных пользователей - асинхронно
     document.addEventListener('DOMContentLoaded', async () => {
       await window.seoLoader.init();
+      
+      // Ждем загрузки основного контента, затем применяем SEO для динамических элементов
+      document.addEventListener('contentLoaded', () => {
+        window.seoLoader.applyDynamicSEO();
+      });
+      
       document.dispatchEvent(new CustomEvent('seoContentReady'));
     });
   }

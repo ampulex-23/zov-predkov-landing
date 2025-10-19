@@ -176,17 +176,29 @@ class SEOValidator {
     }
 
     let totalImages = 0;
-    Object.values(imageAltTags).forEach(category => {
-      if (typeof category === 'object') {
-        Object.entries(category).forEach(([path, alt]) => {
-          totalImages++;
-          if (!alt || alt.trim().length === 0) {
-            this.warnings.push(`Пустой alt-тег для изображения: ${path}`);
-          } else if (alt.length < 10) {
-            this.warnings.push(`Слишком короткий alt-тег для ${path}`);
+    
+    const validateAltCategory = (category, categoryName = '') => {
+      if (typeof category === 'object' && category !== null) {
+        Object.entries(category).forEach(([key, value]) => {
+          if (typeof value === 'string') {
+            // Это alt-тег для изображения
+            totalImages++;
+            const altString = String(value || '');
+            if (!altString || altString.trim().length === 0) {
+              this.warnings.push(`Пустой alt-тег для изображения: ${key} ${categoryName ? `в категории ${categoryName}` : ''}`);
+            } else if (altString.length < 10) {
+              this.warnings.push(`Слишком короткий alt-тег для ${key} ${categoryName ? `в категории ${categoryName}` : ''}`);
+            }
+          } else if (typeof value === 'object' && value !== null) {
+            // Это подкатегория (например, services -> parenie)
+            validateAltCategory(value, key);
           }
         });
       }
+    };
+    
+    Object.entries(imageAltTags).forEach(([categoryName, category]) => {
+      validateAltCategory(category, categoryName);
     });
 
     if (totalImages === 0) {

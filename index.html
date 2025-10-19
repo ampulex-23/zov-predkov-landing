@@ -14,6 +14,7 @@
   
   <!-- SEO Loader - загружается первым для обеспечения индексации -->
   <script src="/script/seo-loader.js"></script>
+  <script src="/script/seo-validator.js"></script>
   <link rel="stylesheet" href="/style/style.gpt41.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/style/carousel.css">
@@ -26,293 +27,40 @@
   <!-- Main Content Wrapper -->
   <div class="main-content">
   <!-- Header and Navigation -->
-  <header class="bg-wood">
+  <header class="bg-wood" data-section="navigation">
     <div class="container">
-      <nav class="navbar">
-
-
-        <ul class="navbar-nav" id="navbarNav">
-          <li class="nav-item"><a href="#about" class="nav-link">О нас</a></li>
-          <li class="nav-item"><a href="#services" class="nav-link">Услуги</a></li>
-          <li class="nav-item"><a href="#gallery" class="nav-link">Галерея</a></li>
-          <li class="nav-item"><a href="#contact" class="nav-link">Контакты</a></li>
-        </ul>
-
-        <a href="#" class="navbar-brand font-accent">
-          <i class="fas text-accent">
-            <img class="top-logo" src="/img/logo2.svg" alt="Зов Предков - Логотип банного комплекса">
-          </i>
-        </a>
-
-        <div class="container phone-wrap">
-          <a class="phone" href="tel:+79181401005">
-            <strong>+79181401005</strong>
-            <small>Позвонить нам</small>
-          </a>
-        </div>
-
-        <button class="navbar-toggler" id="menuToggle" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-          <span class="navbar-toggler-icon"></span>
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
+      <nav class="navbar" data-content="navbar">
+        <!-- Навигация загружается динамически -->
       </nav>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="hero bg-dark">
+  <section class="hero bg-dark" data-section="hero">
     <div class="hero-overlay"></div>
     <div class="container">
-      <div class="hero-content">
-        <h1 class="text-3xl font-accent text-light">Русская баня <span class="text-accent">Зов Предков</span> в Сочи</h1>
-        <p class="text-xl text-light mt-md mb-lg">Пространство, где атмосфера старинных легенд встречается с безупречным современным комфортом.</p>
-        <div>
-          <a href="#booking" class="btn btn-primary btn-lg">Забронировать сейчас</a>
-        </div>
+      <div class="hero-content" data-content="hero">
+        <!-- Контент загружается динамически -->
       </div>
     </div>
   </section>
 
 
   <!-- Services Section -->
-  <section id="services" class="section bg-water">
+  <section id="services" class="section bg-water" data-section="services">
     <div class="container">
-      <div class="section-header text-center mb-lg">
-        <h2 class="text-2xl font-accent text-light">Услуги и программы</h2>
-        <p class="text-lg text-light mt-md mb-lg">Идеальное сочетание услуг для полного расслабления.
-          Наши эксклюзивные процедуры, разработанные мастерами с учётом как древних традиций, так и
-          современных знаний о здоровье.
-        </p>
-        <div class="section-divider"></div>
+      <div class="section-header text-center mb-lg" data-content="services-header">
+        <!-- Заголовок и описание загружаются динамически -->
       </div>
 
       <!-- Service Filters -->
-      <div class="service-filters text-center mb-lg">
-        <button class="filter-btn active" data-filter="all">Все</button>
-        <button class="filter-btn" data-filter="парения">Парения</button>
-        <button class="filter-btn" data-filter="spa">SPA-услуги</button>
-        <button class="filter-btn" data-filter="массаж">Массаж</button>
-        <button class="filter-btn" data-filter="пакет">Пакет услуг</button>
+      <div class="service-filters text-center mb-lg" data-content="services-filters">
+        <!-- Фильтры загружаются динамически -->
       </div>
 
       <!-- Services Grid -->
-      <div class="services-grid grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3 gap-lg">
-
-        <!-- Парения -->
-        <div class="service-card card shadow-lg" data-category="парения">
-          <div class="service-image">
-            <img src="/img/services/pareniya/01.jpg" alt="Единое Счастье - коллективное парение в русской бане Зов Предков"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Парения</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Единое Счастье</h3>
-            <p class="text-sm mb-md">Коллективное парение, объединяющее всех гостей в банном пространстве. Семейный
-              подход подарит ощущение единения и настоящего счастья.</p>
-            <div class="service-price text-xl font-bold text-accent">1 500 ₽/чел.</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="парения">
-          <div class="service-image">
-            <img src="/img/services/pareniya/02.jpg" alt="Путь Стихий"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Парения</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Путь Стихий</h3>
-            <p class="text-sm mb-md">Короткая, но интенсивная программа. Качественный прогрев сменяется ледяным
-              погружением в купель.</p>
-            <div class="service-price text-xl font-bold text-accent">3 500 ₽</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="парения">
-          <div class="service-image">
-            <img src="/img/services/pareniya/03.jpg" alt="Жар Огня"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Парения</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Жар Огня</h3>
-            <p class="text-sm mb-md">Настоящая битва тепла и холода! Мощный прогрев дубовыми вениками с резким
-              охлаждением ледяной водой.</p>
-            <div class="service-price text-xl font-bold text-accent">4 300 ₽</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="парения">
-          <div class="service-image">
-            <img src="/img/services/pareniya/04.jpg" alt="Дыхание Земли"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Парения</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Дыхание Земли</h3>
-            <p class="text-sm mb-md">Глубокое медитативное парение с медово-солевым скрабом. Дарит ощущение спокойствия
-              и наполненности.</p>
-            <div class="service-price text-xl font-bold text-accent">5 200 ₽</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="парения">
-          <div class="service-image">
-            <img src="/img/services/pareniya/05.jpg" alt="Силу Обрету"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Парения</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Силу Обрету</h3>
-            <p class="text-sm mb-md">Флагманский авторский ритуал комплекса. Настоящий банный спектакль с полным
-              перерождением.</p>
-            <div class="service-price text-xl font-bold text-accent">8 000 ₽</div>
-          </div>
-        </div>
-
-        <!-- SPA-услуги -->
-        <div class="service-card card shadow-lg" data-category="spa">
-          <div class="service-image">
-            <img src="/img/services/spa/01.jpg" alt="Сияние Рассвета"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">SPA-услуги</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Сияние Рассвета</h3>
-            <p class="text-sm mb-md">Нежный медово-солевой скраб, который пробуждает кожу, наполняя её жизненной силой и
-              сиянием.</p>
-            <div class="service-price text-xl font-bold text-accent">3 500 ₽</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="spa">
-          <div class="service-image">
-            <img src="/img/services/spa/02.jpg" alt="Душа Леса"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">SPA-услуги</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Душа Леса</h3>
-            <p class="text-sm mb-md">Глубокое очищение кожи с помощью авторского скраба на основе растительных
-              экстрактов хвои и трав.</p>
-            <div class="service-price text-xl font-bold text-accent">3 500 ₽</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="spa">
-          <div class="service-image">
-            <img src="/img/services/spa/03.jpg" alt="Золотые Зёрна"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">SPA-услуги</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Золотые Зёрна</h3>
-            <p class="text-sm mb-md">Питательный скраб на основе молотого кофе и злаков, дарящий коже гладкость и
-              наполняющий её теплом.</p>
-            <div class="service-price text-xl font-bold text-accent">3 800 ₽</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="spa">
-          <div class="service-image">
-            <img src="/img/services/spa/04.jpg" alt="Чистота Предков"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">SPA-услуги</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Чистота Предков</h3>
-            <p class="text-sm mb-md">Традиционная мыльная процедура по старинным канонам с обильной пеной из
-              натурального дёгтярного мыла.</p>
-            <div class="service-price text-xl font-bold text-accent">3 200 ₽</div>
-          </div>
-        </div>
-
-        <!-- Массаж -->
-        <div class="service-card card shadow-lg" data-category="массаж">
-          <div class="service-image">
-            <img src="/img/services/massage/01.jpg" alt="Лёгкое Дыхание"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Массаж</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Лёгкое Дыхание</h3>
-            <p class="text-sm mb-md">Расслабляющий массаж всего тела, мягко снимающий напряжение и возвращающий лёгкость
-              движениям.</p>
-            <div class="service-price text-xl font-bold text-accent">3 500 ₽</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="массаж">
-          <div class="service-image">
-            <img src="/img/services/massage/02.jpg" alt="Течение Реки"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Массаж</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Течение Реки</h3>
-            <p class="text-sm mb-md">Массаж средней интенсивности с элементами растяжки и глубокого прогрева мышц.</p>
-            <div class="service-price text-xl font-bold text-accent">4 200 ₽</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="массаж">
-          <div class="service-image">
-            <img src="/img/services/massage/03.jpg" alt="Сила Гор"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Массаж</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Сила Гор</h3>
-            <p class="text-sm mb-md">Глубокий интенсивный массаж, направленный на проработку напряжённых мышц и полное
-              снятие усталости.</p>
-            <div class="service-price text-xl font-bold text-accent">5 300 ₽</div>
-          </div>
-        </div>
-
-        <!-- Пакет услуг -->
-        <div class="service-card card shadow-lg" data-category="пакет">
-          <div class="service-image">
-            <img src="/img/services/programs/01.jpg" alt="Тепло Души"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Пакет услуг</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Тепло Души (базовый)</h3>
-            <p class="text-sm mb-md">Парение «Путь Стихий», SPA-процедура «Сияние Рассвета», чаепитие с мёдом, доступ к
-              купели и зоне отдыха.</p>
-            <div class="service-price text-xl font-bold text-accent">11 500 ₽/чел.</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="пакет">
-          <div class="service-image">
-            <img src="/img/services/programs/02.jpg" alt="Сила Предков"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Пакет услуг</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Сила Предков (стандарт)</h3>
-            <p class="text-sm mb-md">Парение «Жар Огня», SPA-уход «Золотые Зёрна», массаж «Лёгкое Дыхание», чаепитие с
-              домашними угощениями.</p>
-            <div class="service-price text-xl font-bold text-accent">17 000 ₽/чел.</div>
-          </div>
-        </div>
-
-        <div class="service-card card shadow-lg" data-category="пакет">
-          <div class="service-image">
-            <img src="/img/services/programs/03.jpg" alt="Царский Отдых"
-              class="w-full h-48 object-cover rounded-t-lg">
-          </div>
-          <div class="service-content p-md">
-            <div class="service-category text-sm text-accent font-bold mb-sm">Пакет услуг</div>
-            <h3 class="text-lg font-accent text-primary mb-sm">Царский Отдых (премиум)</h3>
-            <p class="text-sm mb-md">Парение «Силу Обрету», SPA-процедура «Душа Леса», глубокий массаж «Сила Гор»,
-              эксклюзивное угощение.</p>
-            <div class="service-price text-xl font-bold text-accent">25 500 ₽/чел.</div>
-          </div>
-        </div>
-
+      <div class="services-grid grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3 gap-lg" data-content="services-grid">
+        <!-- Услуги загружаются динамически -->
       </div>
     </div>
   </section>
@@ -320,206 +68,71 @@
 
 
   <!-- About Section -->
-  <section id="about" class="section bg-light">
+  <section id="about" class="section bg-light" data-section="about">
     <div class="container">
-      <div class="section-header text-center mb-lg">
-        <h2 class="text-2xl font-accent text-primary">О банном комплексе</h2>
-        <div class="section-divider"></div>
+      <div class="section-header text-center mb-lg" data-content="about-header">
+        <!-- Заголовок загружается динамически -->
       </div>
-      <div class="grid grid-cols-1 md-grid-cols-2 gap-lg">
-        <div class="about-image">
-          <div class="">
-            <img src="/img/logo.svg" alt="Русская баня" class="w-full">
-          </div>
-        </div>
-        <div class="about-content">
-          <h3 class="text-xl font-accent text-primary mb-md">Традиции русской бани</h3>
-          <p class="mb-md">Банный комплекс "Зов Предков" предлагает уникальный опыт погружения в традиции русского
-            парения, проверенные веками. Наши бани построены из экологичных материалов по старинным технологиям.</p>
-          <p class="mb-md">Мы сохраняем и возрождаем древние банные ритуалы, используя только натуральные компоненты:
-            отборные веники, целебные травы и чистейшую воду из артезианской скважины.</p>
-          <ul class="feature-list">
-            <li><i class="fas fa-leaf text-accent"></i> Натуральные материалы</li>
-            <li><i class="fas fa-fire text-accent"></i> Традиционная русская печь</li>
-            <li><i class="fas fa-tint text-accent"></i> Купель с ледяной водой</li>
-            <li><i class="fas fa-seedling text-accent"></i> Отборные веники и травы</li>
-          </ul>
-        </div>
+      <div class="grid grid-cols-1 md-grid-cols-2 gap-lg" data-content="about-content">
+        <!-- Контент загружается динамически -->
       </div>
     </div>
   </section>
 
-  <section id="rent" class="section bg-dark">
+  <section id="rent" class="section bg-dark" data-section="rental">
     <div class="container">
-      <div class="section-header text-center mb-lg">
-        <h2 class="text-2xl font-accent text-light">Аренда бани</h2>
-        <p class="text-center mb-md text-light">Аренда и посещение банного комплекса. Выберите свой формат незабываемого
-          отдыха</p>
-        <div class="section-divider"></div>
+      <div class="section-header text-center mb-lg" data-content="rental-header">
+        <!-- Заголовок и описание загружаются динамически -->
       </div>
       
-      <div class="rental-cards">
-        <!-- Карточка 1: Индивидуальная аренда -->
-        <div class="rental-card individual-rental">
-          <div class="rental-card-image">
-            <img src="/img/apples.jpg" alt="Индивидуальная аренда банного комплекса">
-          </div>
-          <div class="rental-card-content">
-            <h3 class="rental-card-title">Индивидуальная аренда банного комплекса</h3>
-            <p class="rental-card-description">
-              Полная приватная аренда всего банного комплекса только для вас и вашей компании. 
-              Мы создадим по-настоящему личную атмосферу, где можно расслабиться и провести время с близкими так, как хочется вам.
-            </p>
-            <div class="rental-card-price">5 000 руб. в час за аренду комплекса (до 6 человек включительно)</div>
-            <button class="btn btn-accent rental-details-btn" data-rental="individual">Подробности</button>
-          </div>
-        </div>
-
-        <!-- Карточка 2: Общественный формат -->
-        <div class="rental-card public-rental">
-          <div class="rental-card-image">
-            <img src="/img/2.jpg" alt="Общественный формат">
-          </div>
-          <div class="rental-card-content">
-            <h3 class="rental-card-title">Общественный формат</h3>
-            <p class="rental-card-description">
-              Открытое посещение бани, где гости из разных компаний могут вместе разделить радость парной и традиций.
-            </p>
-            <div class="rental-card-price">2 000 руб. с человека за сеанс</div>
-            <button class="btn btn-accent rental-details-btn" data-rental="public">Подробности</button>
-          </div>
-        </div>
+      <div class="rental-cards" data-content="rental-cards">
+        <!-- Карточки аренды загружаются динамически -->
       </div>
     </div>
   </section>
 
 
-  <!-- Features Section -->
-  <section class="section bg-dark text-light">
+  <!-- Promotions Section -->
+  <section class="section bg-dark text-light" data-section="promotions">
     <div class="container">
-      <div class="section-header text-center mb-lg">
-        <h2 class="text-2xl font-accent text-primary">Акции</h2>
-        <p>Бани построены по старинным технологиям</p>
-        <div class="section-divider"></div>
+      <div class="section-header text-center mb-lg" data-content="promotions-header">
+        <!-- Заголовок и описание загружаются динамически -->
       </div>
-      <div class="grid grid-cols-1 md-grid-cols-3 lg-grid-cols-3 gap-lg">
-        <div class="feature text-center">
-          <div class="feature-icon mb-md">
-            <i class="fas fa-tree text-2xl text-accent"></i>
-          </div>
-          <h3 class="text-lg font-accent mb-sm">10%</h3>
-          <p>скидка на все для именинников в день рождения</p>
-        </div>
-        <div class="feature text-center">
-          <div class="feature-icon mb-md">
-            <i class="fas fa-heart text-2xl text-accent"></i>
-          </div>
-          <h3 class="text-lg font-accent mb-sm">10%</h3>
-          <p>скидка при индивидуальном бронировании коплекса для компании от 10 человек </p>
-        </div>
-        <div class="feature text-center">
-          <div class="feature-icon mb-md">
-            <i class="fas fa-award text-2xl text-accent"></i>
-          </div>
-          <h3 class="text-lg font-accent mb-sm">18000р</h3>
-          <p>рыбацкий абонимент на весь месяц за</p>
-        </div>
+      <div class="grid grid-cols-1 md-grid-cols-3 lg-grid-cols-3 gap-lg" data-content="promotions-grid">
+        <!-- Акции загружаются динамически -->
       </div>
     </div>
   </section>
 
   <!-- Gallery Section -->
-  <section id="gallery" class="section bg-light" style="display: none;">
+  <section id="gallery" class="section bg-light" style="display: none;" data-section="gallery">
     <div class="container">
-      <div class="section-header text-center mb-lg">
-        <h2 class="text-2xl font-accent text-primary">Галерея</h2>
-        <p class="text-center mb-md text-dark">В «Зове Предков» каждая баня — это не просто отдых, а настоящее
-          приключение, возможность проверить себя и прикоснуться к легенде</p>
-        <div class="section-divider"></div>
+      <div class="section-header text-center mb-lg" data-content="gallery-header">
+        <!-- Заголовок и описание загружаются динамически -->
       </div>
-      <div class="gallery-carousel" id="modernCarousel">
-        <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Русская баня">
-        <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Интерьер бани">
-        <img src="https://images.unsplash.com/photo-1545579133-99bb5ab189bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Веники">
-        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Купель">
-        <img src="https://images.unsplash.com/photo-1582468546235-9bf31e5bc4a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Массаж">
+      <div class="gallery-carousel" id="modernCarousel" data-content="gallery-carousel">
+        <!-- Изображения галереи загружаются динамически -->
       </div>
     </div>
   </section>
 
 
   <!-- Map Section -->
-  <section id="contact" class="section p-0">
-    <div class="map-container">
-      <iframe
-        src="https://www.google.com/maps?q=%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%82%D0%B5%D1%80%D1%80%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%2C%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%20%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B8%D0%BC%D0%B5%D1%80%D0%B5%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%91%D1%83%D1%85%D1%82%D0%B0%2C%20%D0%A1%D0%BE%D1%87%D0%B8&output=embed"
-        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <section id="contact" class="section p-0" data-section="contact">
+    <div class="map-container" data-content="contact-map">
+      <!-- Карта загружается динамически -->
     </div>
   </section>
 
 
   <!-- Footer -->
-  <footer class="bg-dark text-light">
+  <footer class="bg-dark text-light" data-section="footer">
     <div class="container">
-      <div class="footer-content">
-        <div class="grid grid-cols-1 md-grid-cols-4 gap-lg">
-          <!-- Колонка 1: Контакты -->
-          <div class="footer-column">
-            <h3 class="text-lg font-accent mb-md">Зов Предков</h3>
-            <div class="contact-item mb-sm">
-              <i class="fas fa-map-marker-alt"></i>
-              <span>федеральная территория Сириус, микрорайон Нижнеимеретинская Бухта, Сочи</span>
-            </div>
-            <div class="contact-item mb-sm">
-              <i class="fas fa-phone"></i>
-              <a href="tel:+79181401005">+79181401005</a>
-            </div>
-            <div class="contact-item mb-sm">
-              <i class="fas fa-envelope"></i>
-              <a href="mailto:zovpredkov42.com">zovpredkov42.com</a>
-            </div>
-            <div class="hours-item">
-              <span class="day">Ежедневно:</span>
-              <span class="time">09:00 – 23:00</span>
-            </div>
-          </div>
-
-          <!-- Колонка 2: Навигация -->
-          <div class="footer-column">
-            <h3 class="text-lg font-accent mb-md">Навигация</h3>
-            <ul class="footer-links">
-              <li><a href="#about">О нас</a></li>
-              <li><a href="#services">Услуги</a></li>
-              <li><a href="#gallery">Галерея</a></li>
-              <li><a href="#contact">Контакты</a></li>
-              <li><a href="#booking">Забронировать</a></li>
-            </ul>
-          </div>
-
-          <!-- Колонка 3: Социальные сети -->
-          <div class="footer-column">
-            <h3 class="text-lg font-accent mb-md">Социальные сети</h3>
-            <div class="social-links">
-              <a href="https://vk.com/bany_zov_predkov" class="social-link" target="_blank" rel="noopener"><i
-                  class="fab fa-vk"></i></a>
-              <a href="https://t.me/zovpredkov_sirius" class="social-link" target="_blank" rel="noopener"><i
-                  class="fab fa-telegram"></i></a>
-              <a href="https://chat.whatsapp.com/DjowPfjUknW5UwLNH8iI4s" class="social-link" target="_blank"
-                rel="noopener"><i class="fab fa-whatsapp"></i></a>
-            </div>
-          </div>
-
-          <!-- Колонка 4: Дополнительно -->
-          <div class="footer-column">
-            <h3 class="text-lg font-accent mb-md">Дополнительно</h3>
-            <button class="btn btn-accent w-full" type="button" data-modal-open="callbackModal">Забронировать</button>
-            <p class="text-sm mt-sm">Оставьте заявку — мы перезвоним.</p>
-          </div>
-        </div>
+      <div class="footer-content" data-content="footer-content">
+        <!-- Контент футера загружается динамически -->
       </div>
-      <div class="footer-bottom text-center">
-        <p>&copy; 2025 Банный комплекс "Зов Предков". Все права защищены.</p>
+      <div class="footer-bottom text-center" data-content="footer-bottom">
+        <!-- Копирайт загружается динамически -->
       </div>
     </div>
   </footer>
@@ -528,190 +141,9 @@
   <!-- Steam Indicator -->
   <div class="steam-indicator"></div>
 
-  <!-- Rental Details Modals -->
-  <!-- Individual Rental Modal -->
-  <div id="individualRentalModal" class="modal">
-    <div class="modal-overlay"></div>
-    <div class="modal-content rental-modal-content">
-      <div class="modal-header">
-        <h2 class="text-2xl font-accent text-primary">Индивидуальная аренда банного комплекса</h2>
-        <button class="modal-close" aria-label="Закрыть модальное окно">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="rental-modal-image">
-          <img src="/img/apples.jpg" alt="Индивидуальная аренда банного комплекса">
-        </div>
-        <div class="rental-modal-details">
-          <div class="rental-modal-price">5 000 руб. в час за аренду комплекса (до 6 человек включительно)</div>
-          
-          <h4>Рекомендуем бронировать от 2 часов</h4>
-          <p>чтобы успеть полностью насладиться всеми процедурами без спешки.</p>
-          
-          <h4>Что предоставляет приватная аренда:</h4>
-          <ul class="rental-features">
-            <li>✅ <strong>Уединённое пространство:</strong> собственная парная, холодная купель, душ и уютная зона отдыха с лежаками, где можно расслабиться между заходами.</li>
-            <li>✅ <strong>Индивидуальный подход от банщика:</strong> мастера уделяют внимание только вашей компании, подстраивая парение под ваши предпочтения, регулируя жар и ароматы по желанию.</li>
-            <li>✅ <strong>Возможность принести свою еду и напитки:</strong> в приватном формате гости могут устроить свой небольшой пир – чай, мед, фрукты и любые закуски по своему вкусу (в рамках правил санитарии).</li>
-            <li>✅ <strong>Дополнительные услуги на выбор:</strong> по предварительному запросу или на месте вы можете добавить к аренде фирменное парение, SPA-уходы или массажи. Это делает приватный отдых ещё более насыщенным и особенным.</li>
-          </ul>
-          
-          <h4>Кому подойдёт:</h4>
-          <p>Тем, кто ценит уединение, комфорт и атмосферу приватности. Частная аренда популярна среди семей, желающих побыть только своим кругом; пар, стремящихся к романтическому отдыху; компаний друзей и, конечно, корпоративных клиентов. Это формат для тех, кто хочет самостоятельно управлять своим временем в бане и наполнить его именно теми ритуалами, которые близки.</p>
-          
-          <div class="rental-modal-actions">
-            <button class="btn btn-primary btn-lg" data-modal-open="callbackModal">Забронировать</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Public Rental Modal -->
-  <div id="publicRentalModal" class="modal">
-    <div class="modal-overlay"></div>
-    <div class="modal-content rental-modal-content">
-      <div class="modal-header">
-        <h2 class="text-2xl font-accent text-primary">Общественный формат</h2>
-        <button class="modal-close" aria-label="Закрыть модальное окно">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="rental-modal-image">
-          <img src="/img/2.jpg" alt="Общественный формат">
-        </div>
-        <div class="rental-modal-details">
-          <div class="rental-modal-price">2 000 руб. с человека за сеанс</div>
-          
-          <h4>Доступный и атмосферный отдых</h4>
-          
-          <p><strong>Формат:</strong> Открытое посещение бани, где гости из разных компаний могут вместе разделить радость парной и традиций. Проходят такие сеансы утром в будние дни (с понедельника по четверг, 9:00–11:00), что идеально подходит для лёгкого начала дня и знакомства с нашим комплексом.</p>
-          
-          <p><strong>Стоимость:</strong> 2 000 руб. с человека за сеанс.</p>
-          
-          <h4>Включено в посещение:</h4>
-          <ul class="rental-features">
-            <li>✅ <strong>Доступ в парную, холодную купель и зону отдыха</strong> на время сеанса.</li>
-            <li>✅ <strong>Ароматный пар на травах от банщика.</strong> Каждый день недели — особый аромат целебных трав:
-              <ul class="daily-schedule">
-                <li>понедельник – пихтовое парение (хвойная свежесть тайги)</li>
-                <li>вторник – лавандовое парение (расслабляющий провансальский аромат)</li>
-                <li>среда – эвкалиптовое парение (бодрящая прохлада эвкалипта)</li>
-                <li>четверг – чесночное парение (традиционный дезинфицирующий пар)</li>
-              </ul>
-            </li>
-            <li>✅ <strong>Контрастные процедуры:</strong> чередование горячего пара и холодной купели для оздоровления и закалки.</li>
-            <li>✅ <strong>Возможность заказать дополнительные услуги</strong> на месте (парение, массаж, SPA-процедуры за отдельную плату) при наличии свободного времени.</li>
-          </ul>
-          
-          <h4>Кому подойдёт:</h4>
-          <p>Тем, кто хочет попробовать баню в компании, познакомиться с новыми людьми и прочувствовать атмосферу русского пара. Общественный формат идеален для новичков и тех, кто спонтанно решил разнообразить свой отдых. Здесь царит дух общения и веселья – можно разделить эмоции с другими, обменяться впечатлениями и советами.</p>
-          
-          <div class="rental-modal-actions">
-            <button class="btn btn-primary btn-lg" data-modal-open="callbackModal">Забронировать</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Success Modal -->
-  <div id="successModal" class="modal">
-    <div class="modal-overlay"></div>
-    <div class="modal-content success-modal-content">
-      <div class="modal-header success-header">
-        <h2 class="text-2xl font-accent text-primary">
-          <i class="fas fa-check-circle text-accent"></i>
-          Заявка принята!
-        </h2>
-        <button class="modal-close" aria-label="Закрыть модальное окно">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="success-message">
-          <p class="text-lg mb-md">Спасибо за вашу заявку!</p>
-          <p class="mb-lg">Мы свяжемся с вами в ближайшее время для подтверждения бронирования.</p>
-          <div class="success-actions">
-            <button class="btn btn-primary modal-close">Понятно</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Error Modal -->
-  <div id="errorModal" class="modal">
-    <div class="modal-overlay"></div>
-    <div class="modal-content error-modal-content">
-      <div class="modal-header error-header">
-        <h2 class="text-2xl font-accent text-primary">
-          <i class="fas fa-exclamation-triangle text-accent"></i>
-          Ошибка отправки
-        </h2>
-        <button class="modal-close" aria-label="Закрыть модальное окно">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="error-message">
-          <p class="text-lg mb-md">Произошла ошибка при отправке заявки.</p>
-          <p class="mb-lg">Пожалуйста, попробуйте еще раз или свяжитесь с нами по телефону.</p>
-          <div class="error-actions">
-            <button class="btn btn-primary modal-close">Попробовать снова</button>
-            <a href="tel:+79181401005" class="btn btn-outline">Позвонить</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- Booking Modal Dialog -->
-  <div id="callbackModal" class="modal">
-    <div class="modal-overlay"></div>
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="text-2xl font-accent text-primary">Забронировать</h2>
-        <button class="modal-close" aria-label="Закрыть модальное окно">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="grid grid-cols-1 md-grid-cols-1 gap-lg">
-          <div class="booking-form">
-            <form class="" id="bookingForm">
-              <input type="hidden" id="serviceType" name="serviceType" value="">
-              <div class="form-group mb-md">
-                <label for="modalName" class="form-label">Ваше имя</label>
-                <input type="text" id="modalName" name="name" class="form-control" placeholder="Введите ваше имя" required>
-              </div>
-              <div class="form-group mb-md">
-                <label for="modalPhone" class="form-label">Телефон</label>
-                <input type="tel" id="modalPhone" name="phone" class="form-control" placeholder="+7 (___) ___-__-__" required>
-              </div>
-              <div class="form-group mb-md">
-                <label for="modalDate" class="form-label">Дата посещения</label>
-                <input type="date" id="modalDate" name="date" class="form-control" required>
-              </div>
-              <div class="form-group mb-lg">
-                <label for="modalTime" class="form-label">Время</label>
-                <select id="modalTime" name="time" class="form-control" required>
-                  <option value="" disabled selected>Выберите время</option>
-                  <option value="10:00">10:00 - 12:00</option>
-                  <option value="12:30">12:30 - 14:30</option>
-                  <option value="15:00">15:00 - 17:00</option>
-                  <option value="17:30">17:30 - 19:30</option>
-                  <option value="20:00">20:00 - 22:00</option>
-                </select>
-              </div>
-              <button type="submit" class="btn btn-primary w-full steam-effect">Забронировать</button>
-            </form>
-        </div>
-      </div>
-    </div>
+  <!-- Modals Container -->
+  <div id="modalsContainer" data-content="modals">
+    <!-- Модальные окна загружаются динамически -->
   </div>
 
   </div>
@@ -723,8 +155,7 @@
   <script src="/script/index.js"></script>
   <script src="/script/services.js"></script>
   <script src="/script/steam.js"></script>
-  <script src="/script/seo-validator.js"></script>
-  <script src="/analytics.html"></script>
+  <script src="/script/analytics.js"></script>
   
   <!-- SEO Integration Script -->
   <script>

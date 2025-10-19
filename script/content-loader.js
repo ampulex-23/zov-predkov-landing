@@ -140,6 +140,13 @@ class ContentLoader {
     this.renderContact();
     this.renderFooter();
     this.renderModals();
+    
+    // Инициализируем модальные окна после их создания
+    this.initializeModals();
+    
+    // Уведомляем SEO загрузчик о завершении загрузки контента
+    document.dispatchEvent(new CustomEvent('contentLoaded'));
+    console.log('Content loading completed, SEO can now be applied to dynamic elements');
   }
 
   /**
@@ -177,24 +184,73 @@ class ContentLoader {
    */
   renderNavigation() {
     const { navigation } = this.content;
+    const navbarContainer = document.querySelector('[data-content="navbar"]');
     
-    // Логотип
-    const logo = document.querySelector('.top-logo');
-    if (logo) logo.src = navigation.logo;
-    
-    // Телефон
-    const phoneLink = document.querySelector('.phone strong');
-    const phoneText = document.querySelector('.phone small');
-    if (phoneLink) phoneLink.textContent = navigation.phone.number;
-    if (phoneText) phoneText.textContent = navigation.phone.text;
-    
-    // Меню
-    const navMenu = document.getElementById('navbarNav');
-    if (navMenu) {
-      navMenu.innerHTML = navigation.menu.map(item => 
-        `<li class="nav-item"><a href="${item.href}" class="nav-link">${item.text}</a></li>`
-      ).join('');
+    if (navbarContainer) {
+      navbarContainer.innerHTML = `
+        <ul class="navbar-nav" id="navbarNav">
+          ${navigation.menu.map(item => 
+            `<li class="nav-item"><a href="${item.href}" class="nav-link">${item.text}</a></li>`
+          ).join('')}
+        </ul>
+
+        <a href="#" class="navbar-brand font-accent">
+          <i class="fas text-accent">
+            <img class="top-logo" src="${navigation.logo}" alt="Зов Предков - Логотип банного комплекса">
+          </i>
+        </a>
+
+        <div class="container phone-wrap">
+          <a class="phone" href="tel:${navigation.phone.number}">
+            <strong>${navigation.phone.number}</strong>
+            <small>${navigation.phone.text}</small>
+          </a>
+        </div>
+
+        <button class="navbar-toggler" id="menuToggle" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      `;
+      
+      // Инициализируем бургер-меню после создания навигации
+      this.initializeBurgerMenu();
     }
+  }
+
+  /**
+   * Инициализация бургер-меню
+   */
+  initializeBurgerMenu() {
+    setTimeout(() => {
+      const menuToggle = document.getElementById('menuToggle');
+      const navbarNav = document.getElementById('navbarNav');
+      
+      if (menuToggle && navbarNav) {
+        // Удаляем старые обработчики
+        menuToggle.removeEventListener('click', menuToggle._clickHandler);
+        
+        // Создаем новый обработчик
+        menuToggle._clickHandler = function() {
+          menuToggle.classList.toggle('active');
+          navbarNav.classList.toggle('active');
+        };
+        
+        menuToggle.addEventListener('click', menuToggle._clickHandler);
+        
+        // Закрытие меню при клике на ссылки
+        const navLinks = navbarNav.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            navbarNav.classList.remove('active');
+          });
+        });
+        
+        console.log('Burger menu initialized');
+      }
+    }, 50);
   }
 
   /**
@@ -202,16 +258,16 @@ class ContentLoader {
    */
   renderHero() {
     const { hero } = this.content;
+    const heroContainer = document.querySelector('[data-content="hero"]');
     
-    const heroTitle = document.querySelector('.hero-content h1');
-    const heroSubtitle = document.querySelector('.hero-content p');
-    const heroCta = document.querySelector('.hero-content .btn');
-    
-    if (heroTitle) heroTitle.innerHTML = hero.title;
-    if (heroSubtitle) heroSubtitle.textContent = hero.subtitle;
-    if (heroCta) {
-      heroCta.textContent = hero.cta.text;
-      heroCta.href = hero.cta.href;
+    if (heroContainer) {
+      heroContainer.innerHTML = `
+        <h1 class="text-3xl font-accent text-light">${hero.title} в Сочи</h1>
+        <p class="text-xl text-light mt-md mb-lg">${hero.subtitle}</p>
+        <div>
+          <a href="${hero.cta.href}" class="btn btn-primary btn-lg">${hero.cta.text}</a>
+        </div>
+      `;
     }
   }
 
@@ -222,14 +278,17 @@ class ContentLoader {
     const { services } = this.content;
     
     // Заголовок и описание
-    const servicesTitle = document.querySelector('#services h2');
-    const servicesDesc = document.querySelector('#services .section-header p');
-    
-    if (servicesTitle) servicesTitle.innerHTML = services.title;
-    if (servicesDesc) servicesDesc.textContent = services.description;
+    const servicesHeader = document.querySelector('[data-content="services-header"]');
+    if (servicesHeader) {
+      servicesHeader.innerHTML = `
+        <h2 class="text-2xl font-accent text-light">${services.title}</h2>
+        <p class="text-lg text-light mt-md mb-lg">${services.description}</p>
+        <div class="section-divider"></div>
+      `;
+    }
     
     // Фильтры
-    const filtersContainer = document.querySelector('.service-filters');
+    const filtersContainer = document.querySelector('[data-content="services-filters"]');
     if (filtersContainer) {
       filtersContainer.innerHTML = services.filters.map(filter => 
         `<button class="filter-btn ${filter.value === 'all' ? 'active' : ''}" data-filter="${filter.value}">${filter.text}</button>`
@@ -237,7 +296,7 @@ class ContentLoader {
     }
     
     // Услуги
-    const servicesGrid = document.querySelector('.services-grid');
+    const servicesGrid = document.querySelector('[data-content="services-grid"]');
     if (servicesGrid) {
       servicesGrid.innerHTML = services.items.map(service => `
         <div class="service-card card shadow-lg" data-category="${service.category}">
@@ -277,27 +336,35 @@ class ContentLoader {
   renderAbout() {
     const { about } = this.content;
     
-    const aboutTitle = document.querySelector('#about h2');
-    const aboutImage = document.querySelector('.about-image img');
-    const aboutContentTitle = document.querySelector('.about-content h3');
-    const aboutParagraphs = document.querySelectorAll('.about-content p');
-    const featuresList = document.querySelector('.feature-list');
-    
-    if (aboutTitle) aboutTitle.textContent = about.title;
-    if (aboutImage) aboutImage.src = about.image;
-    if (aboutContentTitle) aboutContentTitle.textContent = about.content.title;
-    
-    // Обновляем параграфы
-    if (aboutParagraphs.length >= 2) {
-      aboutParagraphs[0].textContent = about.content.paragraphs[0];
-      aboutParagraphs[1].textContent = about.content.paragraphs[1];
+    // Заголовок
+    const aboutHeader = document.querySelector('[data-content="about-header"]');
+    if (aboutHeader) {
+      aboutHeader.innerHTML = `
+        <h2 class="text-2xl font-accent text-primary">${about.title}</h2>
+        <div class="section-divider"></div>
+      `;
     }
     
-    // Обновляем список особенностей
-    if (featuresList) {
-      featuresList.innerHTML = about.content.features.map(feature => 
-        `<li><i class="${feature.icon} text-accent"></i> ${feature.text}</li>`
-      ).join('');
+    // Контент
+    const aboutContent = document.querySelector('[data-content="about-content"]');
+    if (aboutContent) {
+      aboutContent.innerHTML = `
+        <div class="about-image">
+          <div class="">
+            <img src="${about.image}" alt="Русская баня" class="w-full">
+          </div>
+        </div>
+        <div class="about-content">
+          <h3 class="text-xl font-accent text-primary mb-md">${about.content.title}</h3>
+          <p class="mb-md">${about.content.paragraphs[0]}</p>
+          <p class="mb-md">${about.content.paragraphs[1]}</p>
+          <ul class="feature-list">
+            ${about.content.features.map(feature => 
+              `<li><i class="${feature.icon} text-accent"></i> ${feature.text}</li>`
+            ).join('')}
+          </ul>
+        </div>
+      `;
     }
   }
 
@@ -307,14 +374,18 @@ class ContentLoader {
   renderRental() {
     const { rental } = this.content;
     
-    const rentalTitle = document.querySelector('#rent h2');
-    const rentalDesc = document.querySelector('#rent .section-header p');
-    
-    if (rentalTitle) rentalTitle.textContent = rental.title;
-    if (rentalDesc) rentalDesc.textContent = rental.description;
+    // Заголовок
+    const rentalHeader = document.querySelector('[data-content="rental-header"]');
+    if (rentalHeader) {
+      rentalHeader.innerHTML = `
+        <h2 class="text-2xl font-accent text-light">${rental.title}</h2>
+        <p class="text-center mb-md text-light">${rental.description}</p>
+        <div class="section-divider"></div>
+      `;
+    }
     
     // Карточки аренды
-    const rentalCards = document.querySelector('.rental-cards');
+    const rentalCards = document.querySelector('[data-content="rental-cards"]');
     if (rentalCards) {
       rentalCards.innerHTML = rental.options.map(option => `
         <div class="rental-card ${option.id}-rental">
@@ -329,9 +400,6 @@ class ContentLoader {
           </div>
         </div>
       `).join('');
-      
-      // Reinitialize rental modal functionality after content is loaded
-      this.initializeRentalModals();
     }
   }
 
@@ -341,29 +409,29 @@ class ContentLoader {
   renderPromotions() {
     const { promotions } = this.content;
     
-    const promotionsTitle = document.querySelector('.section.bg-dark h2');
-    const promotionsDesc = document.querySelector('.section.bg-dark .section-header p');
-    
-    if (promotionsTitle && promotionsTitle.textContent.includes('Акции')) {
-      promotionsTitle.textContent = promotions.title;
-    }
-    if (promotionsDesc && promotionsDesc.textContent.includes('старинным')) {
-      promotionsDesc.textContent = promotions.description;
+    // Заголовок
+    const promotionsHeader = document.querySelector('[data-content="promotions-header"]');
+    if (promotionsHeader) {
+      promotionsHeader.innerHTML = `
+        <h2 class="text-2xl font-accent text-primary">${promotions.title}</h2>
+        <p>${promotions.description}</p>
+        <div class="section-divider"></div>
+      `;
     }
     
     // Элементы акций
-    const features = document.querySelectorAll('.feature');
-    promotions.items.forEach((promo, index) => {
-      if (features[index]) {
-        const icon = features[index].querySelector('.feature-icon i');
-        const title = features[index].querySelector('h3');
-        const desc = features[index].querySelector('p');
-        
-        if (icon) icon.className = `${promo.icon} text-2xl text-accent`;
-        if (title) title.textContent = promo.title;
-        if (desc) desc.textContent = promo.description;
-      }
-    });
+    const promotionsGrid = document.querySelector('[data-content="promotions-grid"]');
+    if (promotionsGrid) {
+      promotionsGrid.innerHTML = promotions.items.map(promo => `
+        <div class="feature text-center">
+          <div class="feature-icon mb-md">
+            <i class="${promo.icon} text-2xl text-accent"></i>
+          </div>
+          <h3 class="text-lg font-accent mb-sm">${promo.title}</h3>
+          <p>${promo.description}</p>
+        </div>
+      `).join('');
+    }
   }
 
   /**
@@ -372,14 +440,18 @@ class ContentLoader {
   renderGallery() {
     const { gallery } = this.content;
     
-    const galleryTitle = document.querySelector('#gallery h2');
-    const galleryDesc = document.querySelector('#gallery .section-header p');
-    
-    if (galleryTitle) galleryTitle.textContent = gallery.title;
-    if (galleryDesc) galleryDesc.textContent = gallery.description;
+    // Заголовок
+    const galleryHeader = document.querySelector('[data-content="gallery-header"]');
+    if (galleryHeader) {
+      galleryHeader.innerHTML = `
+        <h2 class="text-2xl font-accent text-primary">${gallery.title}</h2>
+        <p class="text-center mb-md text-dark">${gallery.description}</p>
+        <div class="section-divider"></div>
+      `;
+    }
     
     // Изображения галереи
-    const carousel = document.getElementById('modernCarousel');
+    const carousel = document.querySelector('[data-content="gallery-carousel"]');
     if (carousel) {
       carousel.innerHTML = gallery.images.map(image => 
         `<img src="${image.src}" alt="${image.alt}">`
@@ -420,39 +492,11 @@ class ContentLoader {
   }
 
   /**
-   * Инициализация модальных окон аренды
+   * Старый метод инициализации модальных окон аренды (заменен на новый)
    */
-  initializeRentalModals() {
-    // Ждем немного, чтобы DOM обновился
-    setTimeout(() => {
-      const rentalDetailsButtons = document.querySelectorAll('.rental-details-btn');
-      
-      // Function to open rental modal
-      function openRentalModal(modalId) {
-        const modal = document.getElementById(modalId);
-        if (modal) {
-          modal.classList.add('active');
-          document.body.style.overflow = 'hidden';
-        }
-      }
-
-      // Add click handlers for rental detail buttons
-      rentalDetailsButtons.forEach(button => {
-        // Remove any existing listeners to prevent duplicates
-        button.removeEventListener('click', button._rentalClickHandler);
-        
-        // Create new handler and store reference
-        button._rentalClickHandler = function() {
-          const rentalType = this.getAttribute('data-rental');
-          const modalId = rentalType + 'RentalModal';
-          openRentalModal(modalId);
-        };
-        
-        button.addEventListener('click', button._rentalClickHandler);
-      });
-      
-      console.log('Rental modals initialized after content load');
-    }, 100);
+  initializeRentalModalsOld() {
+    // Этот метод больше не используется, заменен на initializeRentalModals в initializeModals
+    console.log('Old rental modals initialization method called - using new method instead');
   }
 
   /**
@@ -461,9 +505,14 @@ class ContentLoader {
   renderContact() {
     const { contact } = this.content;
     
-    const mapIframe = document.querySelector('.map-container iframe');
-    if (mapIframe) {
-      mapIframe.src = contact.map.src;
+    const mapContainer = document.querySelector('[data-content="contact-map"]');
+    if (mapContainer) {
+      mapContainer.innerHTML = `
+        <iframe
+          src="${contact.map.src}"
+          width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      `;
     }
   }
 
@@ -473,57 +522,67 @@ class ContentLoader {
   renderFooter() {
     const { footer } = this.content;
     
-    // Название компании
-    const companyName = document.querySelector('.footer-column h3');
-    if (companyName && companyName.textContent.includes('Зов')) {
-      companyName.textContent = footer.company;
-    }
-    
-    // Контактная информация
-    const contactItems = document.querySelectorAll('.contact-item');
-    if (contactItems.length >= 3) {
-      // Адрес
-      const addressSpan = contactItems[0].querySelector('span');
-      if (addressSpan) addressSpan.textContent = footer.contact.address;
-      
-      // Телефон
-      const phoneLink = contactItems[1].querySelector('a');
-      if (phoneLink) {
-        phoneLink.href = `tel:${footer.contact.phone}`;
-        phoneLink.textContent = footer.contact.phone;
-      }
-      
-      // Email
-      const emailLink = contactItems[2].querySelector('a');
-      if (emailLink) {
-        emailLink.href = `mailto:${footer.contact.email}`;
-        emailLink.textContent = footer.contact.email;
-      }
-    }
-    
-    // Часы работы
-    const hoursItem = document.querySelector('.hours-item .time');
-    if (hoursItem) hoursItem.textContent = footer.contact.hours.split(': ')[1];
-    
-    // Навигация
-    const footerLinks = document.querySelector('.footer-links');
-    if (footerLinks) {
-      footerLinks.innerHTML = footer.navigation.map(link => 
-        `<li><a href="${link.href}">${link.text}</a></li>`
-      ).join('');
-    }
-    
-    // Социальные сети
-    const socialLinks = document.querySelector('.social-links');
-    if (socialLinks) {
-      socialLinks.innerHTML = footer.social.map(social => 
-        `<a href="${social.href}" class="social-link" target="_blank" rel="noopener"><i class="${social.icon}"></i></a>`
-      ).join('');
+    // Основной контент футера
+    const footerContent = document.querySelector('[data-content="footer-content"]');
+    if (footerContent) {
+      footerContent.innerHTML = `
+        <div class="grid grid-cols-1 md-grid-cols-4 gap-lg">
+          <!-- Колонка 1: Контакты -->
+          <div class="footer-column">
+            <h3 class="text-lg font-accent mb-md">${footer.company}</h3>
+            <div class="contact-item mb-sm">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>${footer.contact.address}</span>
+            </div>
+            <div class="contact-item mb-sm">
+              <i class="fas fa-phone"></i>
+              <a href="tel:${footer.contact.phone}">${footer.contact.phone}</a>
+            </div>
+            <div class="contact-item mb-sm">
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:${footer.contact.email}">${footer.contact.email}</a>
+            </div>
+            <div class="hours-item">
+              <span class="day">Ежедневно:</span>
+              <span class="time">${footer.contact.hours.split(': ')[1]}</span>
+            </div>
+          </div>
+
+          <!-- Колонка 2: Навигация -->
+          <div class="footer-column">
+            <h3 class="text-lg font-accent mb-md">Навигация</h3>
+            <ul class="footer-links">
+              ${footer.navigation.map(link => 
+                `<li><a href="${link.href}">${link.text}</a></li>`
+              ).join('')}
+            </ul>
+          </div>
+
+          <!-- Колонка 3: Социальные сети -->
+          <div class="footer-column">
+            <h3 class="text-lg font-accent mb-md">Социальные сети</h3>
+            <div class="social-links">
+              ${footer.social.map(social => 
+                `<a href="${social.href}" class="social-link" target="_blank" rel="noopener"><i class="${social.icon}"></i></a>`
+              ).join('')}
+            </div>
+          </div>
+
+          <!-- Колонка 4: Дополнительно -->
+          <div class="footer-column">
+            <h3 class="text-lg font-accent mb-md">Дополнительно</h3>
+            <button class="btn btn-accent w-full" type="button" data-modal-open="callbackModal">Забронировать</button>
+            <p class="text-sm mt-sm">Оставьте заявку — мы перезвоним.</p>
+          </div>
+        </div>
+      `;
     }
     
     // Копирайт
-    const copyright = document.querySelector('.footer-bottom p');
-    if (copyright) copyright.textContent = footer.copyright;
+    const footerBottom = document.querySelector('[data-content="footer-bottom"]');
+    if (footerBottom) {
+      footerBottom.innerHTML = `<p>${footer.copyright}</p>`;
+    }
   }
 
   /**
@@ -531,203 +590,588 @@ class ContentLoader {
    */
   renderModals() {
     const { modals, rental } = this.content;
+    const modalsContainer = document.querySelector('[data-content="modals"]');
     
-    // Модальное окно бронирования
-    this.renderBookingModal(modals.booking);
-    this.renderSuccessModal(modals.success);
-    this.renderErrorModal(modals.error);
-    
-    // Модальные окна аренды
-    this.renderRentalModals(rental.options);
-  }
-
-  /**
-   * Отображение модального окна бронирования
-   */
-  renderBookingModal(booking) {
-    const modalTitle = document.querySelector('#callbackModal h2');
-    if (modalTitle) modalTitle.textContent = booking.title;
-    
-    // Поля формы
-    booking.form.fields.forEach(field => {
-      const element = document.getElementById(field.id);
-      const label = document.querySelector(`label[for="${field.id}"]`);
-      
-      if (label) label.textContent = field.label;
-      
-      if (element) {
-        if (field.type === 'select' && field.options) {
-          element.innerHTML = field.options.map(option => 
-            `<option value="${option.value}" ${option.disabled ? 'disabled' : ''} ${option.selected ? 'selected' : ''}>${option.text}</option>`
-          ).join('');
-        } else {
-          if (field.placeholder) element.placeholder = field.placeholder;
-        }
-      }
-    });
-    
-    // Кнопка отправки
-    const submitBtn = document.querySelector('#bookingForm button[type="submit"]');
-    if (submitBtn) submitBtn.textContent = booking.form.submitText;
-  }
-
-  /**
-   * Отображение модального окна успеха
-   */
-  renderSuccessModal(success) {
-    const modal = document.getElementById('successModal');
-    if (modal) {
-      const title = modal.querySelector('h2');
-      const message = modal.querySelector('.success-message p:first-child');
-      const description = modal.querySelector('.success-message p:nth-child(2)');
-      const button = modal.querySelector('.success-actions button');
-      
-      if (title) title.innerHTML = `<i class="${success.icon} text-accent"></i> ${success.title}`;
-      if (message) message.textContent = success.message;
-      if (description) description.textContent = success.description;
-      if (button) button.textContent = success.buttonText;
+    if (modalsContainer) {
+      // Создаем все модальные окна
+      modalsContainer.innerHTML = `
+        ${this.createBookingModal(modals.booking)}
+        ${this.createSuccessModal(modals.success)}
+        ${this.createErrorModal(modals.error)}
+        ${rental.options.map(option => this.createRentalModal(option)).join('')}
+      `;
     }
   }
 
   /**
-   * Отображение модального окна ошибки
+   * Создание модального окна бронирования
    */
-  renderErrorModal(error) {
-    const modal = document.getElementById('errorModal');
-    if (modal) {
-      const title = modal.querySelector('h2');
-      const message = modal.querySelector('.error-message p:first-child');
-      const description = modal.querySelector('.error-message p:nth-child(2)');
-      
-      if (title) title.innerHTML = `<i class="${error.icon} text-accent"></i> ${error.title}`;
-      if (message) message.textContent = error.message;
-      if (description) description.textContent = error.description;
-      
-      // Кнопки
-      const actionsContainer = modal.querySelector('.error-actions');
-      if (actionsContainer) {
-        actionsContainer.innerHTML = error.buttons.map(btn => 
-          btn.href ? 
-            `<a href="${btn.href}" class="${btn.class}">${btn.text}</a>` :
-            `<button class="${btn.class}">${btn.text}</button>`
-        ).join('');
-      }
-    }
+  createBookingModal(booking) {
+    return `
+      <!-- Booking Modal Dialog -->
+      <div id="callbackModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="text-2xl font-accent text-primary">${booking.title}</h2>
+            <button class="modal-close" aria-label="Закрыть модальное окно">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="grid grid-cols-1 md-grid-cols-1 gap-lg">
+              <div class="booking-form">
+                <form class="" id="bookingForm">
+                  <input type="hidden" id="serviceType" name="serviceType" value="">
+                  ${booking.form.fields.map(field => {
+                    if (field.type === 'select') {
+                      return `
+                        <div class="form-group mb-md">
+                          <label for="${field.id}" class="form-label">${field.label}</label>
+                          <select id="${field.id}" name="${field.name}" class="form-control" ${field.required ? 'required' : ''}>
+                            ${field.options.map(option => 
+                              `<option value="${option.value}" ${option.disabled ? 'disabled' : ''} ${option.selected ? 'selected' : ''}>${option.text}</option>`
+                            ).join('')}
+                          </select>
+                        </div>
+                      `;
+                    } else {
+                      return `
+                        <div class="form-group mb-md">
+                          <label for="${field.id}" class="form-label">${field.label}</label>
+                          <input type="${field.type}" id="${field.id}" name="${field.name}" class="form-control" placeholder="${field.placeholder || ''}" ${field.required ? 'required' : ''}>
+                        </div>
+                      `;
+                    }
+                  }).join('')}
+                  <button type="submit" class="btn btn-primary w-full steam-effect">${booking.form.submitText}</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   /**
-   * Отображение модальных окон аренды
+   * Создание модального окна успеха
    */
-  renderRentalModals(rentalOptions) {
-    rentalOptions.forEach(option => {
-      const modalId = `${option.id}RentalModal`;
-      const modal = document.getElementById(modalId);
-      
-      if (modal) {
-        // Заголовок
-        const title = modal.querySelector('h2');
-        if (title) title.textContent = option.title;
-        
-        // Изображение
-        const image = modal.querySelector('.rental-modal-image img');
-        if (image) {
-          image.src = option.image;
-          image.alt = option.title;
-        }
-        
-        // Цена
-        const price = modal.querySelector('.rental-modal-price');
-        if (price) price.textContent = option.price;
-        
-        // Детали
-        if (option.details) {
-          this.renderRentalModalDetails(modal, option.details);
-        }
-      }
-    });
+  createSuccessModal(success) {
+    return `
+      <!-- Success Modal -->
+      <div id="successModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content success-modal-content">
+          <div class="modal-header success-header">
+            <h2 class="text-2xl font-accent text-primary">
+              <i class="${success.icon} text-accent"></i>
+              ${success.title}
+            </h2>
+            <button class="modal-close" aria-label="Закрыть модальное окно">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="success-message">
+              <p class="text-lg mb-md">${success.message}</p>
+              <p class="mb-lg">${success.description}</p>
+              <div class="success-actions">
+                <button class="btn btn-primary modal-close">${success.buttonText}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   /**
-   * Отображение деталей модального окна аренды
+   * Создание модального окна ошибки
    */
-  renderRentalModalDetails(modal, details) {
-    // Рекомендация (только для индивидуальной аренды)
+  createErrorModal(error) {
+    return `
+      <!-- Error Modal -->
+      <div id="errorModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content error-modal-content">
+          <div class="modal-header error-header">
+            <h2 class="text-2xl font-accent text-primary">
+              <i class="${error.icon} text-accent"></i>
+              ${error.title}
+            </h2>
+            <button class="modal-close" aria-label="Закрыть модальное окно">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="error-message">
+              <p class="text-lg mb-md">${error.message}</p>
+              <p class="mb-lg">${error.description}</p>
+              <div class="error-actions">
+                ${error.buttons.map(btn => 
+                  btn.href ? 
+                    `<a href="${btn.href}" class="${btn.class}">${btn.text}</a>` :
+                    `<button class="${btn.class}">${btn.text}</button>`
+                ).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * Создание модального окна аренды
+   */
+  createRentalModal(option) {
+    const modalId = `${option.id}RentalModal`;
+    const details = option.details || {};
+    
+    return `
+      <!-- ${option.title} Modal -->
+      <div id="${modalId}" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content rental-modal-content">
+          <div class="modal-header">
+            <h2 class="text-2xl font-accent text-primary">${option.title}</h2>
+            <button class="modal-close" aria-label="Закрыть модальное окно">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="rental-modal-image">
+              <img src="${option.image}" alt="${option.title}">
+            </div>
+            <div class="rental-modal-details">
+              <div class="rental-modal-price">${option.price}</div>
+              
+              ${this.createRentalModalContent(details)}
+              
+              <div class="rental-modal-actions">
+                <button class="btn btn-primary btn-lg" data-modal-open="callbackModal">Забронировать</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * Создание контента модального окна аренды
+   */
+  createRentalModalContent(details) {
+    let content = '';
+    
+    // Рекомендация (для индивидуальной аренды)
     if (details.recommendation) {
-      const recommendationTitle = modal.querySelector('h4');
-      const recommendationText = modal.querySelector('h4 + p');
-      
-      if (recommendationTitle && recommendationTitle.textContent.includes('Рекомендуем')) {
-        recommendationTitle.textContent = details.recommendation;
-      }
-      if (recommendationText) {
-        recommendationText.textContent = details.recommendationText;
-      }
+      content += `
+        <h4>${details.recommendation}</h4>
+        <p>${details.recommendationText}</p>
+      `;
     }
     
     // Подзаголовок (для общественного формата)
     if (details.subtitle) {
-      const subtitle = modal.querySelector('h4');
-      if (subtitle && subtitle.textContent.includes('Доступный')) {
-        subtitle.textContent = details.subtitle;
-      }
+      content += `<h4>${details.subtitle}</h4>`;
     }
     
     // Формат (для общественного формата)
     if (details.format) {
-      const formatParagraph = modal.querySelector('p strong');
-      if (formatParagraph && formatParagraph.textContent.includes('Формат:')) {
-        formatParagraph.parentElement.innerHTML = `<strong>Формат:</strong> ${details.format}`;
-      }
+      content += `<p><strong>Формат:</strong> ${details.format}</p>`;
     }
     
     // Особенности
     if (details.features) {
-      const featuresList = modal.querySelector('.rental-features');
-      if (featuresList) {
-        // Обработка особенностей с учетом вложенных списков
-        let featuresHTML = '';
-        let inDailySchedule = false;
-        
-        details.features.forEach(feature => {
-          if (feature.includes('Каждый день недели')) {
-            featuresHTML += `<li>${feature}`;
-            featuresHTML += '<ul class="daily-schedule">';
-            inDailySchedule = true;
-          } else if (inDailySchedule && feature.includes('–')) {
-            featuresHTML += `<li>${feature}</li>`;
-          } else if (inDailySchedule && !feature.includes('–')) {
-            featuresHTML += '</ul></li>';
-            featuresHTML += `<li>${feature}</li>`;
-            inDailySchedule = false;
-          } else {
-            featuresHTML += `<li>${feature}</li>`;
-          }
-        });
-        
-        if (inDailySchedule) {
-          featuresHTML += '</ul></li>';
+      content += '<h4>Что предоставляет:</h4>';
+      content += '<ul class="rental-features">';
+      
+      let inDailySchedule = false;
+      details.features.forEach(feature => {
+        if (feature.includes('Каждый день недели')) {
+          content += `<li>${feature}<ul class="daily-schedule">`;
+          inDailySchedule = true;
+        } else if (inDailySchedule && feature.includes('–')) {
+          content += `<li>${feature}</li>`;
+        } else if (inDailySchedule && !feature.includes('–')) {
+          content += '</ul></li>';
+          content += `<li>${feature}</li>`;
+          inDailySchedule = false;
+        } else {
+          content += `<li>${feature}</li>`;
         }
-        
-        featuresList.innerHTML = featuresHTML;
+      });
+      
+      if (inDailySchedule) {
+        content += '</ul></li>';
       }
+      
+      content += '</ul>';
     }
     
     // Для кого подходит
     if (details.suitableFor) {
-      const suitableForTitle = modal.querySelector('h4');
-      const suitableForText = modal.querySelector('h4 + p');
-      
-      // Найти правильный заголовок "Кому подойдёт:"
-      const headings = modal.querySelectorAll('h4');
-      headings.forEach(heading => {
-        if (heading.textContent.includes('Кому подойдёт')) {
-          const nextP = heading.nextElementSibling;
-          if (nextP && nextP.tagName === 'P') {
-            nextP.textContent = details.suitableFor;
+      content += `
+        <h4>Кому подойдёт:</h4>
+        <p>${details.suitableFor}</p>
+      `;
+    }
+    
+    return content;
+  }
+
+  /**
+   * Инициализация модальных окон после их создания
+   */
+  initializeModals() {
+    // Ждем немного, чтобы DOM обновился
+    setTimeout(() => {
+      this.initializeBookingModal();
+      this.initializeRentalModals();
+      this.initializeResponseModals();
+      this.initializeGlobalEventHandlers();
+      console.log('All modals initialized after content load');
+    }, 100);
+  }
+
+  /**
+   * Инициализация глобальных обработчиков событий
+   */
+  initializeGlobalEventHandlers() {
+    // Удаляем старый обработчик, если он существует
+    if (window.globalBookingHandler) {
+      document.removeEventListener('click', window.globalBookingHandler);
+    }
+
+    // Создаем новый глобальный обработчик
+    window.globalBookingHandler = function(e) {
+      // Проверяем клики по кнопкам бронирования
+      if (e.target.matches('[data-modal-open="callbackModal"]') || 
+          e.target.matches('a[href="#booking"]') ||
+          e.target.closest('a[href="#booking"]') ||
+          e.target.closest('[data-modal-open="callbackModal"]')) {
+        e.preventDefault();
+        
+        if (window.bookingModalFunctions && window.bookingModalFunctions.openModal) {
+          // Определяем источник бронирования
+          let source = 'banner';
+          const rentalModalContext = e.target.closest('.rental-modal-content');
+          if (rentalModalContext) {
+            source = 'аренда';
+          } else if (e.target.closest('footer')) {
+            source = 'футер';
           }
+          
+          // Устанавливаем тип услуги, если бронирование из модального окна аренды
+          if (rentalModalContext) {
+            const rentalTitle = rentalModalContext.querySelector('h2')?.textContent || '';
+            const serviceTypeField = document.getElementById('serviceType');
+            if (serviceTypeField) {
+              serviceTypeField.value = rentalTitle;
+            }
+          }
+          
+          window.bookingModalFunctions.openModal(source);
+        }
+        return;
+      }
+      
+      // Проверяем клики по карточкам услуг
+      const serviceCard = e.target.closest('.service-card');
+      if (serviceCard) {
+        e.preventDefault();
+        
+        if (window.bookingModalFunctions && window.bookingModalFunctions.openModal) {
+          const serviceName = serviceCard.querySelector('.service-content h3')?.textContent || 'Неизвестная услуга';
+          
+          // Устанавливаем тип услуги в скрытое поле
+          const serviceTypeField = document.getElementById('serviceType');
+          if (serviceTypeField) {
+            serviceTypeField.value = serviceName;
+          }
+          
+          window.bookingModalFunctions.openModal('услуга');
+        }
+        return;
+      }
+    };
+
+    // Добавляем глобальный обработчик
+    document.addEventListener('click', window.globalBookingHandler);
+
+    // Обработчик для Escape
+    if (!window.globalEscapeHandler) {
+      window.globalEscapeHandler = function(e) {
+        if (e.key === 'Escape') {
+          // Закрываем модальное окно бронирования
+          if (document.getElementById('callbackModal')?.classList.contains('active')) {
+            window.bookingModalFunctions?.closeModal();
+          }
+          
+          // Закрываем модальные окна ответа
+          const successModal = document.getElementById('successModal');
+          const errorModal = document.getElementById('errorModal');
+          
+          if (successModal?.classList.contains('active')) {
+            successModal.classList.remove('active');
+            successModal.style.display = '';
+            document.body.style.overflow = '';
+          }
+          
+          if (errorModal?.classList.contains('active')) {
+            errorModal.classList.remove('active');
+            errorModal.style.display = '';
+            document.body.style.overflow = '';
+          }
+          
+          // Закрываем модальные окна аренды
+          document.querySelectorAll('[id$="RentalModal"].active').forEach(modal => {
+            modal.classList.remove('active');
+            const openModals = document.querySelectorAll('.modal.active');
+            if (openModals.length === 0) {
+              document.body.style.overflow = '';
+            }
+          });
+        }
+      };
+      
+      document.addEventListener('keydown', window.globalEscapeHandler);
+    }
+  }
+
+  /**
+   * Инициализация модального окна бронирования
+   */
+  initializeBookingModal() {
+    const modal = document.getElementById('callbackModal');
+    const bookingForm = document.getElementById('bookingForm');
+    
+    if (!modal || !bookingForm) {
+      console.warn('Booking modal or form not found');
+      return;
+    }
+
+    const modalOverlay = modal.querySelector('.modal-overlay');
+    const modalClose = modal.querySelector('.modal-close');
+    
+    // Сохраняем ссылки на функции для глобального доступа
+    window.bookingModalFunctions = window.bookingModalFunctions || {};
+    
+    // Функции для работы с модальным окном
+    window.bookingModalFunctions.openModal = (source = 'banner') => {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      console.log('Booking modal opened from:', source);
+    };
+
+    window.bookingModalFunctions.closeModal = () => {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      console.log('Booking modal closed');
+    };
+
+    // Обработчики для закрытия модального окна
+    if (modalClose) {
+      modalClose.addEventListener('click', window.bookingModalFunctions.closeModal);
+    }
+    if (modalOverlay) {
+      modalOverlay.addEventListener('click', window.bookingModalFunctions.closeModal);
+    }
+
+    // Обработка отправки формы
+    bookingForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(bookingForm);
+      const data = Object.fromEntries(formData);
+      data.timestamp = new Date().toISOString();
+      
+      const submitButton = bookingForm.querySelector('button[type="submit"]');
+      const originalText = submitButton.textContent;
+      submitButton.textContent = 'Отправка...';
+      submitButton.disabled = true;
+      
+      try {
+        const response = await fetch('https://n8n.metodoxia25.net/webhook/zov-predkov/feedback', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+          window.bookingModalFunctions.closeModal();
+          this.showSuccessModal();
+          bookingForm.reset();
+        } else {
+          throw new Error('Server error');
+        }
+      } catch (error) {
+        console.error('Form submission error:', error);
+        window.bookingModalFunctions.closeModal();
+        this.showErrorModal();
+      } finally {
+        submitButton.textContent = originalText;
+        submitButton.disabled = false;
+      }
+    }.bind(this));
+  }
+
+  /**
+   * Инициализация модальных окон аренды
+   */
+  initializeRentalModals() {
+    const rentalDetailsButtons = document.querySelectorAll('.rental-details-btn');
+    
+    const openRentalModal = (modalId) => {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    };
+
+    const closeRentalModal = (modal) => {
+      modal.classList.remove('active');
+      // Проверяем, есть ли другие открытые модальные окна
+      const openModals = document.querySelectorAll('.modal.active');
+      if (openModals.length === 0) {
+        document.body.style.overflow = '';
+      }
+    };
+
+    // Обработчики для кнопок "Подробности"
+    rentalDetailsButtons.forEach(button => {
+      // Удаляем старые обработчики
+      button.removeEventListener('click', button._rentalClickHandler);
+      
+      // Создаем новый обработчик
+      button._rentalClickHandler = function() {
+        const rentalType = this.getAttribute('data-rental');
+        const modalId = rentalType + 'RentalModal';
+        openRentalModal(modalId);
+      };
+      
+      button.addEventListener('click', button._rentalClickHandler);
+    });
+
+    // Обработчики для закрытия модальных окон аренды
+    const rentalModals = document.querySelectorAll('[id$="RentalModal"]');
+    rentalModals.forEach(modal => {
+      const modalOverlay = modal.querySelector('.modal-overlay');
+      const modalClose = modal.querySelector('.modal-close');
+      
+      if (modalOverlay) {
+        modalOverlay.addEventListener('click', () => closeRentalModal(modal));
+      }
+      
+      if (modalClose) {
+        modalClose.addEventListener('click', () => closeRentalModal(modal));
+      }
+      
+      // Обработчики для кнопок "Забронировать" внутри модальных окон аренды
+      const bookingButtons = modal.querySelectorAll('[data-modal-open="callbackModal"]');
+      bookingButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.preventDefault();
+          console.log('Booking button clicked in rental modal');
+          
+          // Не закрываем модальное окно аренды, просто открываем форму бронирования
+          if (window.bookingModalFunctions && window.bookingModalFunctions.openModal) {
+            // Получаем название услуги аренды
+            const rentalTitle = modal.querySelector('h2')?.textContent || '';
+            const serviceTypeField = document.getElementById('serviceType');
+            if (serviceTypeField) {
+              serviceTypeField.value = rentalTitle;
+            }
+            
+            window.bookingModalFunctions.openModal('аренда');
+          }
+        });
+      });
+    });
+  }
+
+  /**
+   * Инициализация модальных окон ответа (успех/ошибка)
+   */
+  initializeResponseModals() {
+    const successModal = document.getElementById('successModal');
+    const errorModal = document.getElementById('errorModal');
+    
+    if (!successModal || !errorModal) {
+      console.warn('Success or Error modal not found');
+      return;
+    }
+
+    const closeResponseModal = (responseModal) => {
+      responseModal.classList.remove('active');
+      responseModal.style.display = '';
+      responseModal.style.opacity = '';
+      responseModal.style.visibility = '';
+      responseModal.style.zIndex = '';
+      
+      const openModals = document.querySelectorAll('.modal.active');
+      if (openModals.length === 0) {
+        document.body.style.overflow = '';
+      }
+    };
+
+    // Обработчики для закрытия модальных окон успеха и ошибки
+    [successModal, errorModal].forEach(modal => {
+      const modalOverlay = modal.querySelector('.modal-overlay');
+      const modalClose = modal.querySelector('.modal-close');
+      const closeButtons = modal.querySelectorAll('.btn');
+      
+      if (modalOverlay) {
+        modalOverlay.addEventListener('click', () => closeResponseModal(modal));
+      }
+      
+      if (modalClose) {
+        modalClose.addEventListener('click', () => closeResponseModal(modal));
+      }
+      
+      closeButtons.forEach(btn => {
+        btn.addEventListener('click', () => closeResponseModal(modal));
+      });
+      
+      // Закрытие по Escape
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeResponseModal(modal);
         }
       });
-    }
+    });
+
+    // Сохраняем методы для показа модальных окон
+    this.showSuccessModal = () => {
+      document.querySelectorAll('.modal.active').forEach(modal => {
+        modal.classList.remove('active');
+      });
+      
+      successModal.classList.add('active');
+      successModal.style.display = 'flex';
+      successModal.style.opacity = '1';
+      successModal.style.visibility = 'visible';
+      successModal.style.zIndex = '1100';
+      document.body.style.overflow = 'hidden';
+    };
+
+    this.showErrorModal = () => {
+      document.querySelectorAll('.modal.active').forEach(modal => {
+        modal.classList.remove('active');
+      });
+      
+      errorModal.classList.add('active');
+      errorModal.style.display = 'flex';
+      errorModal.style.opacity = '1';
+      errorModal.style.visibility = 'visible';
+      errorModal.style.zIndex = '1100';
+      document.body.style.overflow = 'hidden';
+    };
   }
 
   /**
