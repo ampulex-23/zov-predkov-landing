@@ -326,6 +326,17 @@ document.addEventListener('DOMContentLoaded', function() {
     const formData = new FormData(bookingForm);
     const data = Object.fromEntries(formData);
     
+    // Валидация формы
+    if (window.formValidator && !window.formValidator.validateForm(data)) {
+      console.log('Form validation failed');
+      return;
+    }
+    
+    // Форматируем телефон перед отправкой
+    if (window.formValidator && data.phone) {
+      data.phone = window.formValidator.formatPhone(data.phone);
+    }
+    
     // Add source information
     data.source = bookingSource;
     data.timestamp = new Date().toISOString();

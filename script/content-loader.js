@@ -466,14 +466,15 @@ class ContentLoader {
    * Переинициализация карусели
    */
   reinitializeCarousel() {
-    // Ждем немного, чтобы DOM обновился
+    // Ждем немного, чтобы DOM обновился и изображения загрузились
     setTimeout(() => {
       if (typeof initCarousel === 'function') {
+        console.log('Reinitializing carousel after content load');
         initCarousel();
       } else {
         console.warn('Функция initCarousel не найдена');
       }
-    }, 100);
+    }, 300);
   }
 
   /**
@@ -832,6 +833,13 @@ class ContentLoader {
       this.initializeRentalModals();
       this.initializeResponseModals();
       this.initializeGlobalEventHandlers();
+      
+      // Инициализируем валидацию формы после создания модальных окон
+      if (window.formValidator) {
+        window.formValidator.initRealTimeValidation();
+        console.log('Form validation initialized after modal creation');
+      }
+      
       console.log('All modals initialized after content load');
     }, 100);
   }
@@ -986,6 +994,18 @@ class ContentLoader {
       
       const formData = new FormData(bookingForm);
       const data = Object.fromEntries(formData);
+      
+      // Валидация формы
+      if (window.formValidator && !window.formValidator.validateForm(data)) {
+        console.log('Form validation failed');
+        return;
+      }
+      
+      // Форматируем телефон перед отправкой
+      if (window.formValidator && data.phone) {
+        data.phone = window.formValidator.formatPhone(data.phone);
+      }
+      
       data.timestamp = new Date().toISOString();
       
       const submitButton = bookingForm.querySelector('button[type="submit"]');

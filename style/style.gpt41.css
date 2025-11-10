@@ -958,7 +958,7 @@ footer a {
   transition: transform var(--transition-normal), box-shadow var(--transition-normal);
   display: flex;
   align-items: stretch;
-  max-height: 500px;
+  height: fit-content;
 }
 
 .rental-card:hover {

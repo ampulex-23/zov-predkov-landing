@@ -6,6 +6,13 @@ function initCarousel() {
         return;
     }
 
+    // Clear any existing carousel structure
+    const existingContainer = carousel.querySelector('.carousel-container');
+    if (existingContainer) {
+        console.log('Removing existing carousel structure');
+        existingContainer.remove();
+    }
+
     const images = carousel.querySelectorAll('img');
     if (images.length === 0) {
         console.error('No images found in carousel');
@@ -25,17 +32,34 @@ function initCarousel() {
     images.forEach((img, index) => {
         const slide = document.createElement('div');
         slide.className = 'carousel-slide';
-        slide.appendChild(img.cloneNode(true));
+        
+        const clonedImg = img.cloneNode(true);
+        
+        // Add error handling for images
+        clonedImg.addEventListener('error', function() {
+            console.error('Failed to load image:', clonedImg.src);
+            clonedImg.style.display = 'none';
+        });
+        
+        clonedImg.addEventListener('load', function() {
+            console.log('Image loaded successfully:', clonedImg.src);
+        });
+        
+        slide.appendChild(clonedImg);
         slidesWrapper.appendChild(slide);
     });
 
     // Set dynamic width based on number of images
-    slidesWrapper.style.width = `${images.length * 100}%`;
+    const totalWidth = images.length * 100;
+    slidesWrapper.style.width = `${totalWidth}%`;
     
     // Set width for each slide
     const slides = slidesWrapper.querySelectorAll('.carousel-slide');
-    slides.forEach(slide => {
-        slide.style.width = `${100 / images.length}%`;
+    const slideWidth = 100 / images.length;
+    slides.forEach((slide, index) => {
+        slide.style.width = `${slideWidth}%`;
+        slide.setAttribute('data-slide-index', index);
+        console.log(`Slide ${index} width set to ${slideWidth}%`);
     });
 
     container.appendChild(slidesWrapper);
@@ -43,6 +67,12 @@ function initCarousel() {
     // Clear carousel and add new structure
     carousel.innerHTML = '';
     carousel.appendChild(container);
+    
+    // Ensure container is properly attached before continuing
+    if (!carousel.contains(container)) {
+        console.error('Failed to attach carousel container');
+        return;
+    }
 
     // Add navigation
     const prevBtn = document.createElement('button');
@@ -78,7 +108,13 @@ function initCarousel() {
 
     // Update carousel position
     function updateCarousel() {
-        const translateX = -currentSlide * 100;
+        if (!slidesWrapper) {
+            console.error('Slides wrapper not found during update');
+            return;
+        }
+        
+        const slideWidth = 100 / totalSlides;
+        const translateX = -currentSlide * slideWidth;
         slidesWrapper.style.transform = `translateX(${translateX}%)`;
 
         // Update dots
@@ -87,7 +123,7 @@ function initCarousel() {
             dot.classList.toggle('active', index === currentSlide);
         });
 
-        console.log('Updated to slide', currentSlide);
+        console.log(`Updated to slide ${currentSlide}, translateX: ${translateX}%`);
     }
 
     // Next slide
@@ -136,7 +172,7 @@ function initCarousel() {
 
     // Autoplay functions
     function startAutoplay() {
-        autoplayTimer = setInterval(nextSlide, 4000);
+        autoplayTimer = setInterval(nextSlide, 14000);
         console.log('Autoplay started');
     }
 

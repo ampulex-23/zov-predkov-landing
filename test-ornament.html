@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Ornament</title>
+    <link rel="stylesheet" href="/style/style.gpt41.css">
+    <link rel="stylesheet" href="/style/services.css">
+    <style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            font-family: var(--font-main);
+        }
+        .test-section {
+            min-height: 100vh;
+            padding: 60px 0;
+        }
+        .test-content {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 12px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Test Services Section with Ornament -->
+    <section id="services" class="section bg-water test-section" data-section="services">
+        <div class="container">
+            <div class="section-header text-center mb-lg">
+                <h2 class="text-2xl font-accent text-light">Услуги и программы</h2>
+                <p class="text-lg text-light mt-md mb-lg">Тестирование орнамента на коричневом фоне</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="test-content">
+                <h3>Тестовый контент</h3>
+                <p>Этот блок показывает, как орнамент выглядит поверх коричневой подложки. Орнамент должен быть едва заметным, полупрозрачным декоративным элементом.</p>
+                
+                <div class="service-filters text-center mb-lg">
+                    <button class="filter-btn active">Все</button>
+                    <button class="filter-btn">Парения</button>
+                    <button class="filter-btn">SPA-услуги</button>
+                    <button class="filter-btn">Массаж</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3 gap-lg">
+                    <div class="service-card card shadow-lg">
+                        <div class="service-content">
+                            <h4>Тестовая услуга 1</h4>
+                            <p>Описание услуги для проверки читаемости текста поверх орнамента.</p>
+                            <div class="service-price">1 500 ₽</div>
+                        </div>
+                    </div>
+                    <div class="service-card card shadow-lg">
+                        <div class="service-content">
+                            <h4>Тестовая услуга 2</h4>
+                            <p>Ещё одна услуга для проверки визуального восприятия.</p>
+                            <div class="service-price">2 000 ₽</div>
+                        </div>
+                    </div>
+                    <div class="service-card card shadow-lg">
+                        <div class="service-content">
+                            <h4>Тестовая услуга 3</h4>
+                            <p>Третья услуга для полноты картины.</p>
+                            <div class="service-price">2 500 ₽</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

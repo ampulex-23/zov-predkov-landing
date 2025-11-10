@@ -1,0 +1,138 @@
+/* Стили для валидации формы */
+
+/* Поля с ошибками */
+.form-control.error,
+.form-control.error:focus {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+  background-color: rgba(220, 53, 69, 0.05);
+}
+
+/* Сообщения об ошибках */
+.field-error {
+  color: #dc3545;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  animation: slideDown 0.3s ease-out;
+}
+
+.field-error::before {
+  content: '⚠';
+  margin-right: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Анимация появления ошибки */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Успешная валидация */
+.form-control.valid {
+  border-color: #28a745 !important;
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25) !important;
+  background-color: rgba(40, 167, 69, 0.05);
+}
+
+.form-control.valid::after {
+  content: '✓';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #28a745;
+  font-weight: bold;
+}
+
+/* Стили для группы полей */
+.form-group {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.form-group.has-error .form-label {
+  color: #dc3545;
+}
+
+.form-group.has-success .form-label {
+  color: #28a745;
+}
+
+/* Улучшенные стили для полей формы */
+.form-control {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 0.2rem rgba(210, 105, 30, 0.25);
+}
+
+/* Стили для select */
+select.form-control.error {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23dc3545' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .field-error {
+    font-size: 0.8rem;
+  }
+  
+  .field-error::before {
+    font-size: 0.9rem;
+  }
+}
+
+/* Стили для кнопки отправки при ошибках */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Общие улучшения формы */
+.booking-form {
+  position: relative;
+}
+
+.form-validation-summary {
+  background-color: rgba(220, 53, 69, 0.1);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  color: #dc3545;
+  display: none;
+}
+
+.form-validation-summary.show {
+  display: block;
+  animation: slideDown 0.3s ease-out;
+}
+
+.form-validation-summary h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.form-validation-summary ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.form-validation-summary li {
+  margin-bottom: 0.25rem;
+}

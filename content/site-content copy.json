@@ -10,10 +10,22 @@
       "text": "Позвонить нам"
     },
     "menu": [
-      { "href": "#about", "text": "О нас" },
-      { "href": "#services", "text": "Услуги" },
-      { "href": "#gallery", "text": "Галерея" },
-      { "href": "#contact", "text": "Контакты" }
+      {
+        "href": "#about",
+        "text": "О нас"
+      },
+      {
+        "href": "#services",
+        "text": "Услуги"
+      },
+      {
+        "href": "#gallery",
+        "text": "Галерея"
+      },
+      {
+        "href": "#contact",
+        "text": "Контакты"
+      }
     ]
   },
   "hero": {
@@ -28,116 +40,131 @@
     "title": "Услуги и программы",
     "description": "Идеальное сочетание услуг для полного расслабления. Наши эксклюзивные процедуры, разработанные мастерами с учётом как древних традиций, так и современных знаний о здоровье.",
     "filters": [
-      { "value": "all", "text": "Все" },
-      { "value": "парения", "text": "Парения" },
-      { "value": "spa", "text": "SPA-услуги" },
-      { "value": "массаж", "text": "Массаж" },
-      { "value": "пакет", "text": "Пакет услуг" }
+      {
+        "value": "all",
+        "text": "Все"
+      },
+      {
+        "value": "парения",
+        "text": "Парения"
+      },
+      {
+        "value": "spa",
+        "text": "SPA-услуги"
+      },
+      {
+        "value": "массаж",
+        "text": "Массаж"
+      },
+      {
+        "value": "пакет",
+        "text": "Пакет услуг"
+      }
     ],
     "items": [
       {
         "category": "парения",
         "title": "Единое Счастье",
         "description": "Коллективное парение, объединяющее всех гостей в банном пространстве. Семейный подход подарит ощущение единения и настоящего счастья.",
-        "price": "1 500 ₽/чел.",
+        "price": "1 700 ₽/чел.",
         "image": "/img/services/pareniya/01.jpg"
       },
       {
         "category": "парения",
         "title": "Путь Стихий",
         "description": "Короткая, но интенсивная программа. Качественный прогрев сменяется ледяным погружением в купель.",
-        "price": "3 500 ₽",
+        "price": "3 700 ₽",
         "image": "/img/services/pareniya/02.jpg"
       },
       {
         "category": "парения",
         "title": "Жар Огня",
         "description": "Настоящая битва тепла и холода! Мощный прогрев дубовыми вениками с резким охлаждением ледяной водой.",
-        "price": "4 300 ₽",
+        "price": "4 500 ₽",
         "image": "/img/services/pareniya/03.jpg"
       },
       {
         "category": "парения",
         "title": "Дыхание Земли",
         "description": "Глубокое медитативное парение с медово-солевым скрабом. Дарит ощущение спокойствия и наполненности.",
-        "price": "5 200 ₽",
+        "price": "5 500 ₽",
         "image": "/img/services/pareniya/04.jpg"
       },
       {
         "category": "парения",
         "title": "Силу Обрету",
         "description": "Флагманский авторский ритуал комплекса. Настоящий банный спектакль с полным перерождением.",
-        "price": "8 000 ₽",
+        "price": "8 300 ₽",
         "image": "/img/services/pareniya/05.jpg"
       },
       {
         "category": "spa",
         "title": "Сияние Рассвета",
         "description": "Нежный медово-солевой скраб, который пробуждает кожу, наполняя её жизненной силой и сиянием.",
-        "price": "3 500 ₽",
+        "price": "3 700 ₽",
         "image": "/img/services/spa/01.jpg"
       },
       {
         "category": "spa",
         "title": "Душа Леса",
         "description": "Глубокое очищение кожи с помощью авторского скраба на основе растительных экстрактов хвои и трав.",
-        "price": "3 500 ₽",
+        "price": "3 700 ₽",
         "image": "/img/services/spa/02.jpg"
       },
       {
         "category": "spa",
         "title": "Золотые Зёрна",
         "description": "Питательный скраб на основе молотого кофе и злаков, дарящий коже гладкость и наполняющий её теплом.",
-        "price": "3 800 ₽",
+        "price": "4 000 ₽",
         "image": "/img/services/spa/03.jpg"
       },
       {
         "category": "spa",
         "title": "Чистота Предков",
         "description": "Традиционная мыльная процедура по старинным канонам с обильной пеной из натурального дёгтярного мыла.",
-        "price": "3 200 ₽",
+        "price": "3 500 ₽",
         "image": "/img/services/spa/04.jpg"
       },
       {
         "category": "массаж",
         "title": "Лёгкое Дыхание",
         "description": "Расслабляющий массаж всего тела, мягко снимающий напряжение и возвращающий лёгкость движениям.",
-        "price": "3 500 ₽",
+        "price": "3 700 ₽",
         "image": "/img/services/massage/01.jpg"
       },
       {
         "category": "массаж",
         "title": "Течение Реки",
         "description": "Массаж средней интенсивности с элементами растяжки и глубокого прогрева мышц.",
-        "price": "4 200 ₽",
+        "price": "4 400 ₽",
         "image": "/img/services/massage/02.jpg"
       },
       {
         "category": "массаж",
         "title": "Сила Гор",
         "description": "Глубокий интенсивный массаж, направленный на проработку напряжённых мышц и полное снятие усталости.",
-        "price": "5 300 ₽",
+        "price": "5 500 ₽",
         "image": "/img/services/massage/03.jpg"
       },
       {
         "category": "пакет",
         "title": "Тепло Души (базовый)",
         "description": "Парение «Путь Стихий», SPA-процедура «Сияние Рассвета», чаепитие с мёдом, доступ к купели и зоне отдыха.",
-        "price": "11 500 ₽/чел.",
+        "price": "13 000 ₽/чел.",
         "image": "/img/services/programs/01.jpg"
       },
       {
         "category": "пакет",
         "title": "Сила Предков (стандарт)",
         "description": "Парение «Жар Огня», SPA-уход «Золотые Зёрна», массаж «Лёгкое Дыхание», чаепитие с домашними угощениями.",
-        "price": "17 000 ₽/чел.",
+        "price": "18 500 ₽/чел.",
         "image": "/img/services/programs/02.jpg"
       },
       {
         "category": "пакет",
         "title": "Царский Отдых (премиум)",
         "description": "Парение «Силу Обрету», SPA-процедура «Душа Леса», глубокий массаж «Сила Гор», эксклюзивное угощение.",
-        "price": "25 500 ₽/чел.",
+        "price": "27 000 ₽/чел.",
         "image": "/img/services/programs/03.jpg"
       }
     ]
@@ -152,10 +179,22 @@
         "Мы сохраняем и возрождаем древние банные ритуалы, используя только натуральные компоненты: отборные веники, целебные травы и чистейшую воду из артезианской скважины."
       ],
       "features": [
-        { "icon": "fas fa-leaf", "text": "Натуральные материалы" },
-        { "icon": "fas fa-fire", "text": "Традиционная русская печь" },
-        { "icon": "fas fa-tint", "text": "Купель с ледяной водой" },
-        { "icon": "fas fa-seedling", "text": "Отборные веники и травы" }
+        {
+          "icon": "fas fa-leaf",
+          "text": "Натуральные материалы"
+        },
+        {
+          "icon": "fas fa-fire",
+          "text": "Традиционная русская печь"
+        },
+        {
+          "icon": "fas fa-tint",
+          "text": "Купель с ледяной водой"
+        },
+        {
+          "icon": "fas fa-seedling",
+          "text": "Отборные веники и травы"
+        }
       ]
     }
   },
@@ -167,7 +206,7 @@
         "id": "individual",
         "title": "Индивидуальная аренда банного комплекса",
         "description": "Полная приватная аренда всего банного комплекса только для вас и вашей компании. Мы создадим по-настоящему личную атмосферу, где можно расслабиться и провести время с близкими так, как хочется вам.",
-        "price": "5 000 руб. в час за аренду комплекса (до 6 человек включительно)",
+        "price": "5 500 руб. в час за аренду комплекса (до 6 человек включительно)",
         "image": "/img/apples.jpg",
         "details": {
           "recommendation": "Рекомендуем бронировать от 2 часов",
@@ -185,7 +224,7 @@
         "id": "public",
         "title": "Общественный формат",
         "description": "Открытое посещение бани, где гости из разных компаний могут вместе разделить радость парной и традиций.",
-        "price": "2 000 руб. с человека за сеанс",
+        "price": "2 500 руб. с человека за сеанс",
         "image": "/img/2.jpg",
         "details": {
           "subtitle": "Доступный и атмосферный отдых",
@@ -207,22 +246,22 @@
   },
   "promotions": {
     "title": "Акции",
-    "description": "Бани построены по старинным технологиям",
+    "description": "Обновление системы акций и абонементов.",
     "items": [
       {
         "icon": "fas fa-tree",
         "title": "10%",
-        "description": "скидка на все для именинников в день рождения"
+        "description": "скидка на всё для именинников в день рождения"
       },
       {
-        "icon": "fas fa-heart",
+        "icon": "fas fa-trophy",
+        "title": "Абонементы",
+        "description": "«Банник» — утренний пар, «Рыбацкая Деревня» — на рыбалку, «Зов Предков» — общий абонемент (мсакс)"
+      },
+      {
+        "icon": "fas fa-users",
         "title": "10%",
-        "description": "скидка при индивидуальном бронировании коплекса для компании от 10 человек"
-      },
-      {
-        "icon": "fas fa-award",
-        "title": "18000р",
-        "description": "рыбацкий абонимент на весь месяц за"
+        "description": "на проведение мероприятий под ключ, для вас и вашей компании"
       }
     ]
   },
@@ -254,28 +293,52 @@
   },
   "contact": {
     "map": {
-      "src": "https://www.google.com/maps?q=%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%82%D0%B5%D1%80%D1%80%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%2C%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%20%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B8%D0%BC%D0%B5%D1%80%D0%B5%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%91%D1%83%D1%85%D1%82%D0%B0%2C%20%D0%A1%D0%BE%D1%87%D0%B8&output=embed"
+      "src": "https://www.google.com/maps?q=43.40214900694139,39.97716970048889&ll=43.40214900694139,39.97716970048889&z=20&output=embed"
     }
   },
   "footer": {
     "company": "Зов Предков",
     "contact": {
-      "address": "федеральная территория Сириус, микрорайон Нижнеимеретинская Бухта, Сочи",
+      "address": "Сочи Парк Отель, Континентальный проспект, 6к 5/2",
       "phone": "+79181401005",
       "email": "zovpredkov42.com",
       "hours": "Ежедневно: 09:00 – 23:00"
     },
     "navigation": [
-      { "href": "#about", "text": "О нас" },
-      { "href": "#services", "text": "Услуги" },
-      { "href": "#gallery", "text": "Галерея" },
-      { "href": "#contact", "text": "Контакты" },
-      { "href": "#booking", "text": "Забронировать" }
+      {
+        "href": "#about",
+        "text": "О нас"
+      },
+      {
+        "href": "#services",
+        "text": "Услуги"
+      },
+      {
+        "href": "#gallery",
+        "text": "Галерея"
+      },
+      {
+        "href": "#contact",
+        "text": "Контакты"
+      },
+      {
+        "href": "#booking",
+        "text": "Забронировать"
+      }
     ],
     "social": [
-      { "href": "https://vk.com/bany_zov_predkov", "icon": "fab fa-vk" },
-      { "href": "https://t.me/zovpredkov_sirius", "icon": "fab fa-telegram" },
-      { "href": "https://chat.whatsapp.com/DjowPfjUknW5UwLNH8iI4s", "icon": "fab fa-whatsapp" }
+      {
+        "href": "https://vk.com/bany_zov_predkov",
+        "icon": "fab fa-vk"
+      },
+      {
+        "href": "https://t.me/zovpredkov_sirius",
+        "icon": "fab fa-telegram"
+      },
+      {
+        "href": "https://chat.whatsapp.com/DjowPfjUknW5UwLNH8iI4s",
+        "icon": "fab fa-whatsapp"
+      }
     ],
     "copyright": "© 2025 Банный комплекс \"Зов Предков\". Все права защищены."
   },
@@ -284,22 +347,62 @@
       "title": "Забронировать",
       "form": {
         "fields": [
-          { "id": "modalName", "name": "name", "type": "text", "label": "Ваше имя", "placeholder": "Введите ваше имя", "required": true },
-          { "id": "modalPhone", "name": "phone", "type": "tel", "label": "Телефон", "placeholder": "+7 (___) ___-__-__", "required": true },
-          { "id": "modalDate", "name": "date", "type": "date", "label": "Дата посещения", "required": true },
-          { 
-            "id": "modalTime", 
-            "name": "time", 
-            "type": "select", 
-            "label": "Время", 
+          {
+            "id": "modalName",
+            "name": "name",
+            "type": "text",
+            "label": "Ваше имя",
+            "placeholder": "Введите ваше имя",
+            "required": true
+          },
+          {
+            "id": "modalPhone",
+            "name": "phone",
+            "type": "tel",
+            "label": "Телефон",
+            "placeholder": "+7 (___) ___-__-__",
+            "required": true
+          },
+          {
+            "id": "modalDate",
+            "name": "date",
+            "type": "date",
+            "label": "Дата посещения",
+            "required": true
+          },
+          {
+            "id": "modalTime",
+            "name": "time",
+            "type": "select",
+            "label": "Время",
             "required": true,
             "options": [
-              { "value": "", "text": "Выберите время", "disabled": true, "selected": true },
-              { "value": "10:00", "text": "10:00 - 12:00" },
-              { "value": "12:30", "text": "12:30 - 14:30" },
-              { "value": "15:00", "text": "15:00 - 17:00" },
-              { "value": "17:30", "text": "17:30 - 19:30" },
-              { "value": "20:00", "text": "20:00 - 22:00" }
+              {
+                "value": "",
+                "text": "Выберите время",
+                "disabled": true,
+                "selected": true
+              },
+              {
+                "value": "10:00",
+                "text": "10:00 - 12:00"
+              },
+              {
+                "value": "12:30",
+                "text": "12:30 - 14:30"
+              },
+              {
+                "value": "15:00",
+                "text": "15:00 - 17:00"
+              },
+              {
+                "value": "17:30",
+                "text": "17:30 - 19:30"
+              },
+              {
+                "value": "20:00",
+                "text": "20:00 - 22:00"
+              }
             ]
           }
         ],
@@ -319,8 +422,15 @@
       "message": "Произошла ошибка при отправке заявки.",
       "description": "Пожалуйста, попробуйте еще раз или свяжитесь с нами по телефону.",
       "buttons": [
-        { "text": "Попробовать снова", "class": "btn btn-primary modal-close" },
-        { "text": "Позвонить", "class": "btn btn-outline", "href": "tel:+79181401005" }
+        {
+          "text": "Попробовать снова",
+          "class": "btn btn-primary modal-close"
+        },
+        {
+          "text": "Позвонить",
+          "class": "btn btn-outline",
+          "href": "tel:+79181401005"
+        }
       ]
     }
   }

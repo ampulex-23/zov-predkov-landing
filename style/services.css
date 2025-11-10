@@ -1,3 +1,60 @@
+/* Services Section Ornament */
+#services {
+  position: relative;
+  overflow: hidden;
+}
+
+#services::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/img/ornaments/01.svg');
+  background-repeat: repeat;
+  background-size: 280px 280px;
+  background-position: 0 0;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Second ornament layer disabled */
+/*
+#services::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/img/ornaments/01.svg');
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  background-position: 90px 90px;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 1;
+  transform: rotate(45deg);
+  animation: ornamentFloat 60s linear infinite;
+}
+
+@keyframes ornamentFloat {
+  0% {
+    background-position: 90px 90px;
+  }
+  100% {
+    background-position: 210px 210px;
+  }
+}
+*/
+
+#services .container {
+  position: relative;
+  z-index: 2;
+}
+
 /* Service Filters */
 .service-filters {
   margin-bottom: 2rem;
@@ -76,6 +133,11 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  #services::before {
+    background-size: 200px 200px;
+    opacity: 0.05;
+  }
+  
   .filter-btn {
     padding: 0.5rem 1rem;
     font-size: 0.9rem;
@@ -84,5 +146,12 @@
   
   .service-content {
     padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #services::before {
+    background-size: 160px 160px;
+    opacity: 0.04;
   }
 }
