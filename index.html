@@ -80,6 +80,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/style/carousel.css">
   <link rel="stylesheet" href="/style/services.css">
+  <link rel="stylesheet" href="/style/reviews.css">
   <link rel="stylesheet" href="/style/steam.css">
   <link rel="stylesheet" href="/style/loader.css">
   <link rel="stylesheet" href="/style/form-validation.css">
@@ -99,10 +100,24 @@
 
   <!-- Hero Section -->
   <section class="hero bg-dark" data-section="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/img/1.jpg"
+           data-src-desktop="/img/IMG_1445.MP4" data-src-mobile="/img/0421.mp4"></video>
     <div class="hero-overlay"></div>
     <div class="container">
       <div class="hero-content" data-content="hero">
         <!-- Контент загружается динамически -->
+      </div>
+    </div>
+  </section>
+
+  <section id="rent" class="section bg-dark" data-section="rental">
+    <div class="container">
+      <div class="section-header text-center mb-lg" data-content="rental-header">
+        <!-- Заголовок и описание загружаются динамически -->
+      </div>
+      
+      <div class="rental-cards" data-content="rental-cards">
+        <!-- Карточки аренды загружаются динамически -->
       </div>
     </div>
   </section>
@@ -141,19 +156,7 @@
     </div>
   </section>
 
-  <section id="rent" class="section bg-dark" data-section="rental">
-    <div class="container">
-      <div class="section-header text-center mb-lg" data-content="rental-header">
-        <!-- Заголовок и описание загружаются динамически -->
-      </div>
-      
-      <div class="rental-cards" data-content="rental-cards">
-        <!-- Карточки аренды загружаются динамически -->
-      </div>
-    </div>
-  </section>
-
-
+  
   <!-- Promotions Section -->
   <section class="section bg-dark text-light" data-section="promotions">
     <div class="container">
@@ -174,6 +177,22 @@
       </div>
       <div class="gallery-carousel" id="modernCarousel" data-content="gallery-carousel">
         <!-- Изображения галереи загружаются динамически -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Reviews Section -->
+  <section id="reviews" class="section bg-water" data-section="reviews">
+    <div class="container">
+      <div class="section-header text-center mb-lg" data-content="reviews-header">
+        <!-- Заголовок и описание загружаются динамически -->
+      </div>
+      <div class="reviews-grid grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3 gap-lg" data-content="reviews-grid">
+        <!-- Отзывы загружаются динамически -->
+      </div>
+      <div class="text-center mt-xl" data-content="reviews-link">
+        <!-- Ссылка на все отзывы загружается динамически -->
       </div>
     </div>
   </section>
@@ -200,9 +219,6 @@
   </footer>
 
 
-  <!-- Steam Indicator -->
-  <div class="steam-indicator"></div>
-
   <!-- Modals Container -->
   <div id="modalsContainer" data-content="modals">
     <!-- Модальные окна загружаются динамически -->
@@ -215,9 +231,9 @@
   <script src="/script/carousel.js"></script>
   <script src="/script/form-validation.js"></script>
   <script src="/script/content-loader.js"></script>
+  <script src="/script/hero-video.js"></script>
   <script src="/script/index.js"></script>
   <script src="/script/services.js"></script>
-  <script src="/script/steam.js"></script>
   <script src="/script/analytics.js"></script>
   <script type="text/javascript" src="https://w1399043.yclients.com/widgetJS" charset="UTF-8"></script>
   

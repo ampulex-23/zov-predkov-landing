@@ -15,7 +15,7 @@ Disallow: /promts/
 Disallow: /*.json$
 
 # Указываем местоположение карты сайта
-Sitemap: https://zov-predkov.ru/sitemap.xml
+Sitemap: https://zov-predkov.com/sitemap.xml
 
 # Время задержки для поисковых роботов (в секундах)
 Crawl-delay: 1

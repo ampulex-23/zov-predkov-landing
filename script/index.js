@@ -173,6 +173,12 @@ document.addEventListener('DOMContentLoaded', function() {
     document.body.style.overflow = '';
   }
   
+  // Export functions to window for access from content-loader.js
+  window.bookingModalFunctions = {
+    openModal: openModal,
+    closeModal: closeModal
+  };
+  
   // Function to show success modal
   function showSuccessModal() {
     console.log('Showing success modal');

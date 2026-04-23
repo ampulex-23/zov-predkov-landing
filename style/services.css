@@ -103,6 +103,24 @@
 
 .service-content {
   padding: 1.5rem;
+  position: relative;
+  background: white;
+  padding-right: 4rem;
+  height: 100%;
+}
+
+.service-content::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 60px;
+  background-image: url('/img/ornaments/02.svg');
+  background-repeat: repeat-y;
+  background-size: 60px auto;
+  background-position: right center;
+  pointer-events: none;
 }
 
 .service-category {
@@ -146,6 +164,12 @@
   
   .service-content {
     padding: 1rem;
+  }
+  
+  .service-content::after {
+    width: 40px;
+    background-size: 40px auto;
+    opacity: 0.12;
   }
 }
 

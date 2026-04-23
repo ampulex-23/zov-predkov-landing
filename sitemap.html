@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта сайта - Зов Предков</title>
+    <meta name="description" content="Карта сайта Зов Предков - русская баня в Сочи">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2::before {
+            content: "▸";
+            color: #667eea;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.05em;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        a:hover {
+            color: #764ba2;
+            transform: translateX(5px);
+        }
+        
+        .priority-high {
+            font-weight: 600;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Карта сайта</h1>
+        <p class="subtitle">Зов Предков - Русская баня в Сочи</p>
+        
+        <div class="section">
+            <h2>Главная страница</h2>
+            <ul>
+                <li class="priority-high">
+                    <a href="https://zov-predkov.com/">Главная</a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>Основные разделы</h2>
+            <ul>
+                <li class="priority-high">
+                    <a href="https://zov-predkov.com/#about">О нас</a>
+                </li>
+                <li class="priority-high">
+                    <a href="https://zov-predkov.com/#services">Услуги</a>
+                </li>
+                <li class="priority-high">
+                    <a href="https://zov-predkov.com/#contact">Контакты</a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>Локальные страницы</h2>
+            <ul>
+                <li>
+                    <a href="https://zov-predkov.com/sochi-park-hotel">Баня в Сочи Парк Отель</a>
+                </li>
+                <li>
+                    <a href="https://zov-predkov.com/banya-u-morya">Баня у моря</a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 Зов Предков. Все права защищены.</p>
+            <p>Последнее обновление: 13 ноября 2025</p>
+        </div>
+    </div>
+</body>
+</html>

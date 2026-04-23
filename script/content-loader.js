@@ -137,6 +137,7 @@ class ContentLoader {
     this.renderRental();
     this.renderPromotions();
     this.renderGallery();
+    this.renderReviews();
     this.renderContact();
     this.renderFooter();
     this.renderModals();
@@ -187,24 +188,38 @@ class ContentLoader {
     const navbarContainer = document.querySelector('[data-content="navbar"]');
     
     if (navbarContainer) {
+      const menuLeft = navigation.menuLeft || [];
+      const menuRight = navigation.menuRight || [];
       navbarContainer.innerHTML = `
-        <ul class="navbar-nav" id="navbarNav">
-          ${navigation.menu.map(item => 
-            `<li class="nav-item"><a href="${item.href}" class="nav-link">${item.text}</a></li>`
-          ).join('')}
-        </ul>
+        <div class="navbar-side navbar-side-left">
+          <ul class="navbar-nav navbar-nav-left">
+            ${menuLeft.map(item =>
+              `<li class="nav-item"><a href="${item.href}" class="nav-link">${item.text}</a></li>`
+            ).join('')}
+          </ul>
+        </div>
 
-        <a href="#" class="navbar-brand font-accent">
-          <i class="fas text-accent">
-            <img class="top-logo" src="${navigation.logo}" alt="Зов Предков - Логотип банного комплекса">
-          </i>
+        <a href="#" class="navbar-brand font-accent" aria-label="Зов Предков - Логотип банного комплекса">
+          <span class="top-logo" role="img" aria-label="Зов Предков" style="--logo-url: url('${navigation.logo}')"></span>
         </a>
 
-        <div class="container phone-wrap">
-          <a class="phone" href="tel:${navigation.phone.number}">
-            <strong>${navigation.phone.number}</strong>
-            <small>${navigation.phone.text}</small>
-          </a>
+        <div class="navbar-side navbar-side-right">
+          <ul class="navbar-nav navbar-nav-right">
+            ${menuRight.map(item =>
+              `<li class="nav-item"><a href="${item.href}" class="nav-link">${item.text}</a></li>`
+            ).join('')}
+          </ul>
+          <div class="phone-wrap">
+            <a class="phone nav-link" href="tel:${navigation.phone.number}" aria-label="${navigation.phone.text}"><i class="fas fa-phone phone-icon" aria-hidden="true"></i><span class="phone-text">${navigation.phone.text}</span></a>
+          </div>
+        </div>
+
+        <div class="navbar-mobile-wrap" id="navbarNav">
+          <ul class="navbar-nav navbar-nav-mobile">
+            ${[...menuLeft, ...menuRight].map(item =>
+              `<li class="nav-item"><a href="${item.href}" class="nav-link">${item.text}</a></li>`
+            ).join('')}
+          </ul>
         </div>
 
         <button class="navbar-toggler" id="menuToggle" aria-label="Toggle navigation">
@@ -262,8 +277,6 @@ class ContentLoader {
     
     if (heroContainer) {
       heroContainer.innerHTML = `
-        <h1 class="text-3xl font-accent text-light">${hero.title} в Сочи</h1>
-        <p class="text-xl text-light mt-md mb-lg">${hero.subtitle}</p>
         <div>
           <a href="${hero.cta.href}" class="btn btn-primary btn-lg">${hero.cta.text}</a>
         </div>
@@ -395,7 +408,7 @@ class ContentLoader {
           <div class="rental-card-content">
             <h3 class="rental-card-title">${option.title}</h3>
             <p class="rental-card-description">${option.description}</p>
-            <div class="rental-card-price">${option.price}</div>
+            ${option.price ? `<div class="rental-card-price">${option.price}</div>` : ''}
             <button class="btn btn-accent rental-details-btn" data-rental="${option.id}">Подробности</button>
           </div>
         </div>
@@ -475,6 +488,81 @@ class ContentLoader {
         console.warn('Функция initCarousel не найдена');
       }
     }, 300);
+  }
+
+  /**
+   * Отображение отзывов
+   */
+  renderReviews() {
+    const { reviews } = this.content;
+    if (!reviews) return;
+    
+    // Заголовок
+    const reviewsHeader = document.querySelector('[data-content="reviews-header"]');
+    if (reviewsHeader) {
+      reviewsHeader.innerHTML = `
+        <h2 class="text-2xl font-accent text-light">${reviews.title}</h2>
+        <p class="text-lg text-light mt-md mb-lg">${reviews.description}</p>
+        <div class="section-divider"></div>
+      `;
+    }
+    
+    // Карточки отзывов
+    const reviewsGrid = document.querySelector('[data-content="reviews-grid"]');
+    if (reviewsGrid) {
+      reviewsGrid.innerHTML = reviews.items.map(review => `
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">
+              <img src="${review.avatar}" alt="${review.author}">
+            </div>
+            <div class="review-author-info">
+              <div class="review-author">${review.author}</div>
+              <div class="review-date">${this.formatDate(review.date)}</div>
+            </div>
+          </div>
+          <div class="review-rating">
+            ${this.renderStars(review.rating)}
+          </div>
+          <div class="review-text">${review.text}</div>
+        </div>
+      `).join('');
+    }
+    
+    // Ссылка на все отзывы
+    const reviewsLink = document.querySelector('[data-content="reviews-link"]');
+    if (reviewsLink) {
+      reviewsLink.innerHTML = `
+        <a href="${reviews.twogisLink}" target="_blank" rel="noopener noreferrer" class="reviews-link-btn">
+          <i class="fas fa-external-link-alt"></i>
+          <span>Все отзывы на 2ГИС</span>
+        </a>
+      `;
+    }
+  }
+
+  /**
+   * Генерация звёзд рейтинга
+   */
+  renderStars(rating) {
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+      if (i <= rating) {
+        stars += '<i class="fas fa-star review-star"></i>';
+      } else {
+        stars += '<i class="far fa-star review-star empty"></i>';
+      }
+    }
+    return stars;
+  }
+
+  /**
+   * Форматирование даты
+   */
+  formatDate(dateString) {
+    const date = new Date(dateString);
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    return date.toLocaleDateString('ru-RU', options);
   }
 
   /**
@@ -746,7 +834,7 @@ class ContentLoader {
               <img src="${option.image}" alt="${option.title}">
             </div>
             <div class="rental-modal-details">
-              <div class="rental-modal-price">${option.price}</div>
+              ${option.price ? `<div class="rental-modal-price">${option.price}</div>` : ''}
               
               ${this.createRentalModalContent(details)}
               
@@ -1099,7 +1187,7 @@ class ContentLoader {
           e.preventDefault();
           console.log('Booking button clicked in rental modal');
           
-          // Не закрываем модальное окно аренды, просто открываем форму бронирования
+          // Закрываем модальное окно аренды перед открытием формы бронирования
           if (window.bookingModalFunctions && window.bookingModalFunctions.openModal) {
             // Получаем название услуги аренды
             const rentalTitle = modal.querySelector('h2')?.textContent || '';
@@ -1108,6 +1196,10 @@ class ContentLoader {
               serviceTypeField.value = rentalTitle;
             }
             
+            // Закрываем модальное окно аренды
+            modal.classList.remove('active');
+            
+            // Открываем форму бронирования
             window.bookingModalFunctions.openModal('аренда');
           }
         });
